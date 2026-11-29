@@ -13,7 +13,7 @@ Desarrollado con apoyo de agentes de IA (Claude Code). **Todos los datos son sim
 
 Todo se sube desde la cuenta del grupo (`osmarborel16-hub`), pero cada commit lleva como **autor** al integrante responsable de ese trabajo. Los tres primeros PR (#2 a #5: estructura, datos y Módulo 1) se subieron antes de definir los nombres y aparecen con autor "Claude". Sus responsables son Osmar Chiari (estructura inicial) y Leslie West (datos, Módulo 1, supuestos y README).
 
-Grupo: ____ · Profesor: José Abel Diez Cubilla
+Grupo: 1 · Profesor: José Abel Diez Cubilla
 
 ## 1. Problema
 
@@ -84,7 +84,9 @@ La ficha completa de cada KPI (meta, fuente y decisión que apoya) está en [`do
 2. Abrir `index.html` con doble clic en Chrome o Edge. No hace falta instalar nada ni usar un servidor.
 3. Los gráficos usan Chart.js desde un CDN, así que se necesita internet. Sin internet, el Módulo 1 sigue mostrando el mapa, las alertas y la tabla de datos, pero no el gráfico.
 
-**Filtros globales** (barra superior): rango de días, turno, bloque y categoría. El **"Día hasta"** es el día de corte que usan el mapa y el panel de KPI.
+**Pestañas**: Mapa del patio, Dwell time, Simulador, Mejora (A3) y Camiones y citas. El Módulo 3 · Remanejos no tiene pestaña propia: se abre con el botón **Remanejos** del Mapa del patio, en una ventana que se cierra con la **×** de arriba a la derecha.
+
+**Filtros globales** (panel desplegable "Filtros del dashboard", debajo de las pestañas): rango de días, turno, bloque y categoría. El **"Día hasta"** es el día de corte que usan el mapa y el panel de KPI.
 
 **KPI**: los 7 indicadores (capacidad operativa, Yard Density, dwell global, remanejos, servicio en patio, aging y días a alerta roja) se ven en el **panel de KPI dentro del patio en 3D** del Módulo 1, con su meta y su color de estado.
 
@@ -106,9 +108,9 @@ La ficha completa de cada KPI (meta, fuente y decisión que apoya) está en [`do
 - **Detalle del cálculo**: tabla con contenedores, Σ días, dwell, meta, llegadas y TEU de más. Es la base para la verificación a mano.
 - Respeta los filtros de días, bloque y categoría; el turno no aplica.
 
-**Módulo 3 · Remanejos** (con 4 sub-pestañas)
+**Módulo 3 · Remanejos** (botón **Remanejos** del Mapa del patio; 4 sub-pestañas)
 - **Resumen**: remanejos del patio, bloque con más y con menos remanejos, tiempo de servicio del camión y diferencia entre hora pico y fuera de pico.
-- **Por bloque**: barras de remanejos por bloque con las líneas de meta (30 %) y de rojo (40 %), y una tabla con densidad media, movimientos productivos e improductivos, y estado.
+- **Por bloque**: barras de remanejos por bloque, coloreadas por estado (verde cumple, amarillo vigilancia, rojo no cumple), con las líneas de meta (30 %) y de rojo (40 %), y una tabla con densidad media, movimientos productivos e improductivos, y estado.
 - **Por día**: evolución diaria (total o por bloque) con la tabla equivalente.
 - **Densidad vs remanejos**: un punto por bloque y día, con la recta de tendencia en el tramo de operación (≥ 60 %). Muestra cuántos puntos de remanejos se suman por cada 10 puntos de densidad. El Módulo 5 usa esta relación para estimar los remanejos con la propuesta.
 - **Servicio en patio**: minutos promedio por hora de entrada al bloque (con la meta de 25 min), por turno y por bloque.
@@ -124,7 +126,7 @@ La ficha completa de cada KPI (meta, fuente y decisión que apoya) está en [`do
 
 **Módulo 5 · Mejora (A3)**
 - **Selector de propuesta**: evacuar vacíos, reducir el tiempo libre de importación, combinada o el escenario armado en el Módulo 4.
-- **Respuestas a las 3 preguntas del proyecto** con los números del día de corte.
+- **Respuestas a las 3 preguntas del proyecto** con los números del día de corte. La pregunta 1 se calcula con los últimos 28 días (el régimen que se proyecta); el Módulo 2 usa todo el rango filtrado, por eso sus TEU de más pueden ser distintos, y el módulo lo aclara en pantalla.
 - **Ficha A3** de 8 bloques: antecedentes, situación actual, causa raíz, objetivo, contramedidas, resultado esperado, plan de implementación y seguimiento.
 - **Tabla actual vs propuesta**: inventario, densidad, remanejos esperados, días hasta alerta roja y dwell (global y por categoría).
 

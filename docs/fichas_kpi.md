@@ -1,7 +1,7 @@
 # Fichas de KPI
 
 Cada ficha tiene: nombre, definición, fórmula (la del curso), unidad y frecuencia, meta, fuente del dato y decisión que apoya.
-Las metas son **propuestas del grupo** y hay que completar la justificación de cada una antes de la entrega final (H3).
+Las metas son **propuestas del grupo**. Cada ficha incluye la justificación de su meta.
 
 Umbrales de densidad que usa todo el dashboard: **verde ≤ 70 %**, **amarilla > 70 % y ≤ 85 %**, **roja > 85 %**.
 
