@@ -231,6 +231,7 @@
   .a3 h4 { margin: 0 0 6px; font-size: .82rem; text-transform: uppercase; letter-spacing: .4px; color: var(--primario); }
   .a3 ul { margin: 4px 0; padding-left: 18px; }
   .a3 .titulo-a3 { grid-column: 1 / -1; background: #1d2733; color: #fff; font-weight: 700; font-size: 1rem; border-right: none; }
+  [hidden] { display: none !important; }
   .m5-selector { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin: 8px 0 14px; }
   .m5-selector label { font-size: .8rem; color: var(--suave); display: flex; flex-direction: column; gap: 4px; }
   .m5-selector select { padding: 6px 10px; border: 1px solid var(--borde); border-radius: 6px; font-size: .9rem; }
@@ -871,6 +872,13 @@
     .patio-aviso { position: static; }
     .patio-aviso-panel { inset-block-start: 100%; }
   }
+
+  /* Proyecto aliado GateFlow (PR #19, al final del Módulo 6) */
+  .gateflow-aliado { margin: 20px 0 4px; padding: 22px 24px; border: 1px solid #b9d7df; border-left: 6px solid #36bdaf; border-radius: 14px; background: #fff; box-shadow: 0 10px 28px #15263a12; color: #15263a; }
+  .gateflow-aliado span { display: block; color: #13546a; font-size: .72rem; font-weight: 800; letter-spacing: .08em; }
+  .gateflow-aliado strong { display: block; margin: 7px 0 6px; font-size: 1.2rem; }
+  .gateflow-aliado p { margin: 0 0 14px; color: #455c72; line-height: 1.5; }
+  .gateflow-aliado a { display: inline-block; padding: 9px 14px; border-radius: 8px; background: #13546a; color: #fff; font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -1285,6 +1293,13 @@
       <p class="nota">La proyección usa una regresión sobre las visitas simuladas. El total diario de camiones permanece constante. Cambian la distribución de las llegadas y los remanejos estimados para retiros con preubicación.</p>
     </div>
   </details>
+
+  <aside class="gateflow-aliado" aria-label="Proyecto aliado GateFlow">
+    <span>PROYECTO ALIADO</span>
+    <strong>GateFlow · Acceso inteligente al puerto</strong>
+    <p>Complementa el análisis de Dwell Time con citas, fila virtual, notificaciones y autorización de ingreso mediante QR.</p>
+    <a href="https://smart-gate-balboa-tejada.whimsicalhen4.chatgpt.site/#terminal" target="_blank" rel="noopener noreferrer">Abrir GateFlow ↗</a>
+  </aside>
 </section>
 
 <!-- ===== DATOS SIMULADOS: resumen y descarga ===== -->
@@ -2553,7 +2568,8 @@ function renderModulo3() {
     type: 'bar',
     data: { labels: PATIO.bloques.map(b => 'Bloque ' + b), datasets: [{
       label: 'Remanejos (%)', data: porBloque.map(x => x.ratio === null ? 0 : +x.ratio.toFixed(1)),
-      backgroundColor: porBloque.map((x, i) => COLOR_SERIE[i] + (f.bloque === 'todos' || f.bloque === x.b ? '' : '40')),
+      // color por estado (igual que la tabla): verde cumple, amarillo vigilancia, rojo no cumple
+      backgroundColor: porBloque.map(x => ({ verde: '#0ca30c', amarillo: '#fab219', rojo: '#d03b3b' }[estadoRemanejo(x.ratio)] || '#8a96a3') + (f.bloque === 'todos' || f.bloque === x.b ? '' : '40')),
       borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'bottom', maxBarThickness: 56 }] },
     options: { responsive: true, maintainAspectRatio: false, animation: false,
       scales: { y: { min: 0, suggestedMax: 60, title: { display: true, text: 'Remanejos (%)' }, grid: { color: '#eceff2' }, ticks: { callback: v => v + ' %' } },
@@ -2849,7 +2865,8 @@ function renderModulo5() {
   /* Las 3 preguntas del proyecto */
   document.getElementById('m5-preguntas').innerHTML =
     `<div><div class="pregunta">1 · ¿Qué categoría presiona más y cuántos TEU ocupa de más?</div>
-       <strong>${CATEGORIAS[critica]}</strong>: ${Math.round(exceso[critica]).toLocaleString('es-PA')} TEU de más (dwell ${fmt(cal.cat[critica].W)} días vs meta ${METAS.dwell[critica]}).</div>
+       <strong>${CATEGORIAS[critica]}</strong>: ${Math.round(exceso[critica]).toLocaleString('es-PA')} TEU de más en los últimos ${cal.dias} días (días ${cal.ini + 1}–${cal.corte}; dwell ${fmt(cal.cat[critica].W)} días vs meta ${METAS.dwell[critica]}).
+       <span class="nota">El módulo Dwell time mide todo el rango filtrado (días ${f.desde}–${f.hasta}); por eso su cifra es distinta. Aquí se usa el régimen reciente porque es el que se proyecta.</span></div>
      <div><div class="pregunta">2 · ¿Cuántos días faltan para la alerta roja si nada cambia?</div>
        <strong>${cal.diasAlertaTxt}</strong> (escenario sin cambios).</div>
      <div><div class="pregunta">3 · ¿Cuánto bajan la densidad y los remanejos con la propuesta?</div>

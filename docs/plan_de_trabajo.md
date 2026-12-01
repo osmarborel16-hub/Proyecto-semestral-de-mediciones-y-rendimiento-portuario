@@ -1,7 +1,13 @@
 # Plan de trabajo — Idea 3 · Un patio que se llena
 
 Proyecto semestral UMIP · Medición y Rendimiento de Terminales Portuarias
-Repositorio: `osmarborel16-hub/Proyecto-semestral-de-mediciones-y-rendimiento-portuario` (hoy solo tiene el README con el título)
+Repositorio: `osmarborel16-hub/Proyecto-semestral-de-mediciones-y-rendimiento-portuario`
+
+> Este es el plan original del 18 de noviembre de 2026. Algunas cosas cambiaron al construir el dashboard: los cambios están en `docs/bitacora_ia.md` y el estado final en el `README.md`. Los principales:
+> - El crecimiento diario se mide con la pendiente de los últimos **28 días**, no de 14 (ficha 8).
+> - Las **citas de retiro** quedaron como Módulo 6 y no como propuesta del A3.
+> - Los datos se exportan en **5 CSV**, uno por tabla, en lugar de un solo `datos_simulados.csv`.
+> - El Módulo 3 · Remanejos se abre con un botón del Mapa del patio, no con una pestaña propia.
 Regla del grupo: todo en español, solo las fórmulas del curso, un solo `index.html`.
 
 ---
@@ -136,7 +142,7 @@ Arriba de todo:
 Proyecto-semestral-de-mediciones-y-rendimiento-portuario/
 ├── index.html              # dashboard completo: estilos, generador de datos, cálculos y gráficos
 ├── data/
-│   ├── datos_simulados.csv # exportado desde el dashboard (semilla 2026)
+│   ├── *.csv               # 5 tablas exportadas desde el dashboard (semilla 2026)
 │   └── supuestos.md        # tabla de supuestos y fuentes
 ├── docs/
 │   ├── fichas_kpi.md       # 8 fichas: nombre, definición, fórmula, unidad y frecuencia, meta, fuente, decisión
@@ -198,11 +204,14 @@ Problema (2 min) → KPI y metas (3 min) → datos simulados y supuestos (2 min)
 ---
 
 ## 11. Lista de control antes de entregar
-- [ ] `index.html` abre con doble clic en Chrome/Edge sin errores en la consola
-- [ ] 5 módulos (o más) y 8 KPI con meta, color y ficha
-- [ ] Aviso de datos simulados visible
-- [ ] Filtros y deslizadores actualizan tarjetas y gráficos
-- [ ] Las tres preguntas de mejora respondidas con números en el Módulo 5
-- [ ] README, supuestos, fichas, bitácora y verificación manual completos
-- [ ] Commits y PR de todos; el profesor tiene acceso
-- [ ] GitHub Pages activo (+2)
+Estado revisado el 29 de noviembre de 2026:
+
+- [x] `index.html` abre sin errores en la consola (revisado en el navegador, también a ancho de celular)
+- [x] 5 módulos (o más) y 8 KPI con meta, color y ficha (6 módulos)
+- [x] Aviso de datos simulados visible
+- [x] Filtros y deslizadores actualizan tarjetas y gráficos
+- [x] Las tres preguntas de mejora respondidas con números en el Módulo 5
+- [x] README, supuestos, fichas, bitácora y verificación manual completos
+- [ ] Commits y PR de todos; el profesor tiene acceso (confirmar que el profesor está invitado como colaborador)
+- [x] GitHub Pages activo (+2)
+- [ ] Presentación en PDF en `presentacion/`
