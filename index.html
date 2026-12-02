@@ -1057,6 +1057,14 @@
     background: #102630;
     box-shadow: none;
   }
+  .a3-comparativa { overflow-x: auto; }
+  .a3-comparativa table { min-width: 440px; color: #f5eed2; }
+  .a3-comparativa th, .a3-comparativa td { border-color: #59949c; }
+  .a3-comparativa thead { background: #154c55; }
+  .a3-comparativa .a3-baja { color: #a9efcc; font-weight: 700; }
+  .a3-tarifa { margin: 16px 0; padding: clamp(12px, 2vw, 22px); border: 1px solid #ccdce0; border-radius: 14px; background: #f3f9fa; }
+  .a3-tarifa h3 { margin-top: 0; }
+  #a3-tarifa-total { display: block; font-size: 1.1rem; font-weight: 700; color: #0b353d; margin-block: 8px; }
 </style>
 </head>
 <body>
@@ -1383,11 +1391,26 @@
         <p class="nota" id="a3-mapa-nota">La ubicación por bloque se conserva y la distribución de las pilas es ilustrativa.</p>
       </div>
     </div>
+    <h4>Comparación de KPI · antes y después</h4>
+    <p class="nota">La ocupación y los atrasos corresponden al día seleccionado. La permanencia media usa las salidas acumuladas hasta ese día en cada escenario.</p>
+    <div class="a3-comparativa" id="a3-comparativa"></div>
     <details class="detalle-escenario">
       <summary>Ver citas, atrasos y ocupación por día</summary>
       <div class="detalle-contenido" id="a3-agenda"></div>
     </details>
     <p class="nota">El cupo inicial de 24 citas diarias es un supuesto editable. Se intenta reservar una cita por contenedor el día previo al límite. Se priorizan los retiros que aún pueden hacerse a tiempo y se usa el cupo restante para los atrasos. El modelo supone disponibilidad para retiro. La proyección a 14 días se muestra aparte, más abajo.</p>
+  </section>
+  <section class="a3-tarifa" id="a3-tarifa" aria-labelledby="a3-tarifa-titulo">
+    <h3 id="a3-tarifa-titulo">Tarifa progresiva de almacenaje · importación</h3>
+    <p class="nota">Propuesta ilustrativa por contenedor. Los primeros cinco días son gratis. A partir del sexto se cobra la tarifa del tramo correspondiente a cada día.</p>
+    <div class="a3-ajustes">
+      <label>Estadía total (días)<input id="a3-tarifa-dias" type="number" min="0" max="60" value="10"></label>
+      <label>Días 6–7 (USD/día)<input id="a3-tarifa-1" type="number" min="0" max="10000" step="0.01" value="25"></label>
+      <label>Días 8–10 (USD/día)<input id="a3-tarifa-2" type="number" min="0" max="10000" step="0.01" value="50"></label>
+      <label>Día 11 en adelante (USD/día)<input id="a3-tarifa-3" type="number" min="0" max="10000" step="0.01" value="75"></label>
+    </div>
+    <output id="a3-tarifa-total" aria-live="polite"></output>
+    <p class="nota">Para un piloto, avisa al importador antes del vencimiento y ofrece citas para carga liberada. Define previamente cómo se tratan las retenciones. Este ejemplo calcula un cobro y no simula cómo responderían los clientes al precio.</p>
   </section>
   <h3>Proyección a 14 días</h3>
   <div class="acciones-escenario" id="m5-acciones" role="group" aria-label="Propuestas de mejora">
@@ -3102,7 +3125,7 @@ function simularCitasA3(contenedores, limites, cupo, dias) {
       if (c.cat in limites && dia - c.tE > limites[c.cat]) agenda[dia].atrasadas++;
     }
   }
-  return { ocupacion, agenda };
+  return { ocupacion, agenda, salidas };
 }
 
 let resultadoHistoricoA3;
@@ -3117,7 +3140,7 @@ function renderHistoricoA3() {
   if (resultadoHistoricoA3?.clave !== clave) {
     resultadoHistoricoA3 = { clave, ...simularCitasA3(CONT, { VAC: vac, IMP: imp }, cupo, SIM.dias) };
   }
-  const dia = valor('a3-dia', 60), { ocupacion, agenda } = resultadoHistoricoA3;
+  const dia = valor('a3-dia', 60), { ocupacion, agenda, salidas } = resultadoHistoricoA3;
   const inventario = (bloque = 'todos', categoria = 'todas', fecha = dia) =>
     (bloque === 'todos' ? PATIO.bloques : [bloque]).reduce((total, b) =>
       total + (categoria === 'todas'
@@ -3141,6 +3164,38 @@ function renderHistoricoA3() {
   renderPatio3D(dia, { bloque: 'todos', categoria: 'todas', desde: 1, hasta: dia }, {
     inventario: base ? (b, c) => inventarioTEU(dia, b, c) : inventario
   });
+  const limites = { VAC: vac, IMP: imp };
+  const estadias = { VAC: [0, 0, 0, 0], IMP: [0, 0, 0, 0] };
+  let atrasosBase = 0;
+  for (const c of CONT) {
+    if (!(c.cat in limites)) continue;
+    const acumulado = estadias[c.cat];
+    if (c.tE < dia && c.tS >= dia && dia - c.tE > limites[c.cat]) atrasosBase++;
+    [c.tS, salidas.get(c) ?? c.tS].forEach((salida, j) => {
+      if (salida < 0 || salida >= dia) return;
+      acumulado[j * 2] += salida - c.tE;
+      acumulado[j * 2 + 1]++;
+    });
+  }
+  const cap = capacidadOperativa();
+  const media = (c, j) => estadias[c][j + 1] ? estadias[c][j] / estadias[c][j + 1] : null;
+  const filasKpi = [
+    ['Inventario total', original, escenario, 'TEU'],
+    ['Ocupación', original / cap * 100, escenario / cap * 100, '%', 'pp', 1],
+    ['Inventario de vacíos', inventarioTEU(dia, 'todos', 'VAC'), inventario('todos', 'VAC'), 'TEU'],
+    ['Inventario de importación', inventarioTEU(dia, 'todos', 'IMP'), inventario('todos', 'IMP'), 'TEU'],
+    ['Permanencia media de vacíos', media('VAC', 0), media('VAC', 2), 'días', 'días', 1],
+    ['Permanencia media de importación', media('IMP', 0), media('IMP', 2), 'días', 'días', 1],
+    ['Contenedores por encima de su límite', atrasosBase, agenda[dia].atrasadas, 'contenedores']
+  ];
+  document.getElementById('a3-comparativa').innerHTML = `<table class="tabla-m2"><thead><tr>
+    <th scope="col">Indicador</th><th scope="col">Antes</th><th scope="col">Después</th><th scope="col">Cambio</th>
+  </tr></thead><tbody>${filasKpi.map(([nombre, antes, despues, unidad, unidadDelta = unidad, dec = 0]) => {
+    const mostrar = n => n === null ? '—' : `${fmt(n, dec)} ${unidad}`;
+    const delta = antes === null || despues === null ? null : +(despues - antes).toFixed(dec);
+    return `<tr><th scope="row">${nombre}</th><td>${mostrar(antes)}</td><td>${mostrar(despues)}</td>
+      <td class="${delta < 0 ? 'a3-baja' : ''}">${delta === null ? '—' : `${delta > 0 ? '+' : ''}${fmt(delta, dec)} ${unidadDelta}`}</td></tr>`;
+  }).join('')}</tbody></table>`;
   document.getElementById('a3-agenda').innerHTML = `<table class="tabla-m2"><thead><tr>
     <th>Día</th><th>Citas vacíos</th><th>Citas importación</th><th>Citas fuera de plazo</th>
     <th>Sobre el límite al cierre</th><th>Original (TEU)</th><th>Con mejora (TEU)</th>
@@ -3149,6 +3204,25 @@ function renderHistoricoA3() {
     <td>${inventarioTEU(i + 1)}</td><td>${inventario('todos', 'todas', i + 1)}</td>
   </tr>`).join('')}</tbody></table>`;
 }
+
+function actualizarTarifaA3() {
+  const leer = id => {
+    const campo = document.getElementById(id);
+    return Math.min(+campo.max, Math.max(0, campo.valueAsNumber || 0));
+  };
+  const dias = Math.floor(leer('a3-tarifa-dias'));
+  const t1 = leer('a3-tarifa-1'), t2 = leer('a3-tarifa-2'), t3 = leer('a3-tarifa-3');
+  const salida = document.getElementById('a3-tarifa-total');
+  if (t1 > t2 || t2 > t3) {
+    salida.textContent = 'Para mantener la progresión, cada tramo debe costar al menos lo mismo que el anterior.';
+    return;
+  }
+  const [d1, d2, d3] = [Math.max(0, Math.min(2, dias - 5)), Math.max(0, Math.min(3, dias - 7)), Math.max(0, dias - 10)];
+  const usd = n => 'USD ' + fmt(n, 2);
+  salida.textContent = `Total: ${usd(d1 * t1 + d2 * t2 + d3 * t3)} · ${Math.min(dias, 5)} días gratis · ${d1 + d2 + d3} días cobrados`;
+}
+document.getElementById('a3-tarifa').addEventListener('input', actualizarTarifaA3);
+actualizarTarifaA3();
 
 document.getElementById('a3-historico').addEventListener('input', renderHistoricoA3);
 function renderModulo5() {
