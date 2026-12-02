@@ -1035,6 +1035,28 @@
     #a3-patio3d { overflow-x: auto; }
     #a3-patio3d svg { min-width: 580px; }
   }
+  .emblema-patio {
+    width: clamp(58px, 8vw, 88px);
+    padding: clamp(8px, 1.15vw, 12px);
+    gap: 5px;
+    border: 1px solid #83dce2;
+    background: linear-gradient(145deg, #23606b, #102630 75%);
+    box-shadow: 0 0 24px #60a9b54d, inset 0 1px 0 #ffffff40;
+  }
+  .emblema-patio span {
+    border-color: #b6f2f2;
+    background: repeating-linear-gradient(90deg, #60b5c0 0 3px, #99e1e3 3px 4px);
+    box-shadow: inset 0 -4px #10263038;
+  }
+  .emblema-patio span:first-child {
+    border-color: #ffe498;
+    background: repeating-linear-gradient(90deg, #ebae29 0 3px, #ffda80 3px 4px);
+  }
+  .emblema-patio span:last-child {
+    border: 2px dashed #a6d9df;
+    background: #102630;
+    box-shadow: none;
+  }
 </style>
 </head>
 <body>
