@@ -879,6 +879,15 @@
   .gateflow-aliado strong { display: block; margin: 7px 0 6px; font-size: 1.2rem; }
   .gateflow-aliado p { margin: 0 0 14px; color: #455c72; line-height: 1.5; }
   .gateflow-aliado a { display: inline-block; padding: 9px 14px; border-radius: 8px; background: #13546a; color: #fff; font-weight: 700; text-decoration: none; }
+  .m5-plan { margin-block: 16px; padding: clamp(12px, 2vw, 20px); border: 1px solid var(--borde); border-radius: 14px; background: #eff7fb; }
+  .m5-plan h3 { margin: 0 0 4px; color: #13546a; }
+  .m5-plan-hitos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+  .m5-plan-hitos li { display: flex; flex-direction: column; padding: 12px; border: 1px solid var(--borde); border-top: 3px solid #268e9a; border-radius: 10px; background: white; }
+  .m5-plan-plazo { color: #13546a; font-weight: 700; font-size: .875rem; }
+  .m5-plan-hitos h4 { margin: 5px 0; }
+  .m5-plan-hitos p { margin: 0 0 10px; font-size: .875rem; line-height: 1.5; }
+  .m5-plan-hitos label { display: flex; align-items: flex-start; gap: 6px; margin-top: auto; font-size: .875rem; }
+  .m5-plan-hitos input { accent-color: #13546a; }
 </style>
 </head>
 <body>
@@ -1207,6 +1216,26 @@
   </div>
 
   <div class="m5-preguntas" id="m5-preguntas"></div>
+
+  <section class="m5-plan" aria-labelledby="m5-plan-titulo">
+    <h3 id="m5-plan-titulo">Plan de acción · 14 días</h3>
+    <p class="nota">Propuesta combinada. Marca cada hito al completar su evidencia. Los responsables se indican por función y los días se cuentan desde el inicio del piloto.</p>
+    <ol class="m5-plan-hitos">
+      <li><span class="m5-plan-plazo">Días 1–2</span><h4>Levantar inventario y confirmar cupo</h4>
+        <p><strong>Jefatura de patio y naviera.</strong> Listar los vacíos en F y E por antigüedad y confirmar el cupo de evacuación y el destino de cada lote.</p>
+        <label><input type="checkbox"> Lista priorizada y cupo confirmado</label></li>
+      <li><span class="m5-plan-plazo">Días 3–7</span><h4>Sacar los vacíos más antiguos</h4>
+        <p><strong>Planificación de patio y naviera.</strong> Ejecutar los lotes aprobados y registrar a diario los TEU que entran y salen. Si las salidas no superan las entradas, revisar el cupo del siguiente lote.</p>
+        <label><input type="checkbox"> Salidas conciliadas con el inventario</label></li>
+      <li><span class="m5-plan-plazo">Días 3–14</span><h4>Adelantar retiros de importación</h4>
+        <p><strong>Servicio al cliente y garita.</strong> Confirmar el plazo libre del piloto, avisar al liberar la carga y asignar citas antes del vencimiento. Registrar por separado las retenciones aduaneras.</p>
+        <label><input type="checkbox"> Avisos enviados y retiros registrados</label></li>
+      <li><span class="m5-plan-plazo">Día 14</span><h4>Evaluar el piloto</h4>
+        <p><strong>Jefatura de operaciones.</strong> Comparar la ocupación, los remanejos y la permanencia con el día de corte. Metas de permanencia: 7 días para vacíos y 5 para importación.</p>
+        <label><input type="checkbox"> Resultados contrastados con las metas</label></li>
+    </ol>
+    <p class="nota">Las casillas sirven para revisar el plan en pantalla. La tabla siguiente muestra la proyección del escenario seleccionado con datos simulados.</p>
+  </section>
 
   <details class="detalle-escenario" open>
     <summary>Comparar situación actual y propuesta</summary>
