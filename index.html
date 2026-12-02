@@ -891,6 +891,90 @@
   .m5-plan-hitos p { margin: 0 0 10px; font-size: .875rem; line-height: 1.5; }
   .m5-plan-hitos label { display: flex; align-items: flex-start; gap: 6px; margin-top: auto; font-size: .875rem; }
   .m5-plan-hitos input { accent-color: #23606b; }
+
+  /* Mejora A3 · Proyección a 14 días y Plan de acción: tarjetas con sombra, acento por hito y badges (solo estilo) */
+  #m5 .acciones-escenario button {
+    border-radius: 999px;
+    padding: 9px 16px;
+    box-shadow: 0 2px 6px #0b353d14;
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease;
+  }
+  #m5 .acciones-escenario button:hover { transform: translateY(-2px); border-color: #168786; box-shadow: 0 6px 14px #0b353d24; }
+  #m5 .acciones-escenario button:focus-visible { outline: 3px solid #ebae29; outline-offset: 2px; }
+  #m5 .acciones-escenario button[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(135deg, #168786, #23606b 70%);
+    border-color: #ebae29;
+    box-shadow: 0 0 0 3px #ebae2955, 0 8px 18px #0b353d40;
+    transform: translateY(-1px);
+  }
+  #m5 .acciones-escenario button[aria-pressed="true"]::before { content: "✓ " / ""; color: #f5eed2; }
+
+  #m5 .m5-preguntas > div {
+    border: 1px solid #c4dde2;
+    border-top: 4px solid #168786;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffffff, #eef7f9);
+    box-shadow: 0 6px 16px -6px #0b353d40;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  #m5 .m5-preguntas > div:nth-child(2) { border-top-color: #ebae29; }
+  #m5 .m5-preguntas > div:nth-child(3) { border-top-color: #23606b; }
+  #m5 .m5-preguntas > div:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px #0b353d55; }
+  #m5 .m5-preguntas strong { color: #23606b; }
+
+  #m5 .m5-plan {
+    border: 1px solid #c4dde2;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #f5fbfc, #e6f2f5);
+    box-shadow: 0 10px 26px -10px #0b353d55;
+  }
+  #m5 .m5-plan-hitos { gap: 14px; }
+  #m5 .m5-plan-hitos li {
+    --acento: #168786; --badge-texto: #fff;
+    position: relative;
+    padding: 16px 14px 14px;
+    border: 1px solid #d3e4e8;
+    border-top: 5px solid var(--acento);
+    border-radius: 14px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--acento) 7%, #fff), #fff 45%);
+    box-shadow: 0 6px 14px -6px #0b353d40;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  #m5 .m5-plan-hitos li:nth-child(1) { --acento: #168786; }                          /* días 1–2 · turquesa */
+  #m5 .m5-plan-hitos li:nth-child(2) { --acento: #ebae29; --badge-texto: #102630; }  /* días 3–7 · dorado */
+  #m5 .m5-plan-hitos li:nth-child(3) { --acento: #23606b; }                          /* días 3–14 · petróleo */
+  #m5 .m5-plan-hitos li:nth-child(4) { --acento: #b04e28; }                          /* día 14 · terracota */
+  #m5 .m5-plan-hitos li:hover {
+    transform: translateY(-4px);
+    border-color: var(--acento);
+    box-shadow: 0 14px 26px -10px #0b353d66;
+  }
+  #m5 .m5-plan-plazo {
+    align-self: flex-start;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--acento);
+    color: var(--badge-texto);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    box-shadow: 0 3px 8px -2px color-mix(in srgb, var(--acento) 70%, transparent);
+  }
+  #m5 .m5-plan-hitos h4 { margin: 10px 0 6px; color: #102630; }
+  #m5 .m5-plan-hitos label {
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--acento) 9%, #fff);
+    border: 1px dashed color-mix(in srgb, var(--acento) 45%, #fff);
+    cursor: pointer;
+  }
+  #m5 .m5-plan-hitos input { accent-color: var(--acento); }
+  #m5 .m5-plan-hitos li:has(input:checked) { background: color-mix(in srgb, var(--acento) 14%, #fff); }
+  #m5 .m5-plan-hitos li:has(input:checked) label { border-style: solid; font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) {
+    #m5 .acciones-escenario button, #m5 .m5-preguntas > div, #m5 .m5-plan-hitos li { transition: none; transform: none !important; }
+  }
   .cabecera-contenido { max-width: none; }
   .marca-lema { margin: 4px 0 0; color: #f5eed2; font-size: clamp(.95rem, 1.4vw, 1.125rem); line-height: 1.4; }
 
