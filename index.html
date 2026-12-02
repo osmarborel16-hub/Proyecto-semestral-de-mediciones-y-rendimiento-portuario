@@ -35,7 +35,6 @@
     font-weight: 700;
   }
   header h1 { margin: 16px 0 8px; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.045em; line-height: 1.05; }
-  .cabecera-descripcion { margin: 0; color: #d1e3ee; max-width: 65ch; line-height: 1.55; }
   .contenido { max-width: 1480px; margin: auto; padding: 20px clamp(12px, 4vw, 50px) 0; }
   .filtros {
     display: flex;
@@ -888,38 +887,56 @@
   .m5-plan-hitos p { margin: 0 0 10px; font-size: .875rem; line-height: 1.5; }
   .m5-plan-hitos label { display: flex; align-items: flex-start; gap: 6px; margin-top: auto; font-size: .875rem; }
   .m5-plan-hitos input { accent-color: #13546a; }
+  .cabecera-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    max-width: none;
+    padding: 10px clamp(12px, 4vw, 50px);
+  }
+  .cabecera .marca-patio { margin: 0; gap: 9px; align-items: center; }
+  .cabecera .emblema-patio { width: 34px; padding: 5px; gap: 3px; border-radius: 8px; margin: 0; }
+  .cabecera .marca-patio h1 { margin: 0; font-size: 1.12rem; font-weight: 700; letter-spacing: 0; }
+  .cabecera nav.pestanas {
+    margin: 0 0 0 auto;
+    padding: 0;
+    gap: 4px;
+    background: transparent;
+    border: 0;
+    backdrop-filter: none;
+  }
+  .cabecera nav.pestanas button { padding: 8px 11px; }
+  .cabecera .aviso { white-space: nowrap; margin: 0; }
+  @media (max-width: 900px) {
+    .cabecera nav.pestanas { order: 1; width: 100%; justify-content: flex-start; margin: 0; }
+    .cabecera .aviso { margin-inline-start: auto; }
+  }
 </style>
 </head>
 <body>
 
 <header class="cabecera">
   <div class="cabecera-contenido">
-    <div class="cabecera-contexto">
-      <p>UMIP · Medición y Rendimiento de Terminales Portuarias</p>
-      <span class="aviso">Datos simulados</span>
-    </div>
     <div class="marca-patio">
       <span class="emblema-patio" role="img" aria-label="Tres contenedores y un espacio liberado">
         <span></span><span></span><span></span><span></span>
       </span>
-      <div>
-        <h1>Patio en Flujo</h1>
-        <p class="cabecera-descripcion">Simulamos cómo evacuar contenedores vacíos y reducir el tiempo libre de almacenaje para liberar espacio y disminuir los remanejos.</p>
-      </div>
+      <h1>Patio en Flujo</h1>
     </div>
+    <nav class="pestanas" id="pestanas" aria-label="Módulos del dashboard">
+      <button data-mod="m1" class="activa">Mapa del patio</button>
+      <button data-mod="m2">Dwell time</button>
+      <button data-mod="m4">Simulador</button>
+      <button data-mod="m5">Mejora (A3)</button>
+      <button data-mod="m6">Camiones y citas</button>
+    </nav>
+    <span class="aviso">Datos simulados</span>
   </div>
 </header>
 
 <main class="contenido">
 <!-- ===== FILTROS GLOBALES ===== -->
-<!-- ===== PESTAÑAS ===== -->
-<nav class="pestanas" id="pestanas" aria-label="Módulos del dashboard">
-  <button data-mod="m1" class="activa">Mapa del patio</button>
-  <button data-mod="m2">Dwell time</button>
-  <button data-mod="m4">Simulador</button>
-  <button data-mod="m5">Mejora (A3)</button>
-  <button data-mod="m6">Camiones y citas</button>
-</nav>
 <details class="filtros-panel">
 <summary>Filtros del dashboard</summary>
 <div class="filtros">
