@@ -887,47 +887,18 @@
   .m5-plan-hitos p { margin: 0 0 10px; font-size: .875rem; line-height: 1.5; }
   .m5-plan-hitos label { display: flex; align-items: flex-start; gap: 6px; margin-top: auto; font-size: .875rem; }
   .m5-plan-hitos input { accent-color: #13546a; }
-  .cabecera-contenido {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 20px;
-    max-width: none;
-    padding: 18px clamp(12px, 4vw, 50px);
-  }
-  .cabecera .marca-patio { margin: 0; gap: 13px; align-items: center; }
-  .cabecera .emblema-patio { width: 48px; padding: 7px; gap: 4px; border-radius: 11px; margin: 0; }
-  .cabecera .marca-patio h1 { margin: 0; font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-weight: 700; letter-spacing: 0; }
-  .cabecera nav.pestanas {
-    margin: 0 0 0 auto;
-    padding: 0;
-    gap: 7px;
-    background: transparent;
-    border: 0;
-    backdrop-filter: none;
-  }
-  .cabecera nav.pestanas button {
-    min-height: 44px;
-    padding: 9px 14px;
-    border-color: #c7f0f040;
-    background: #c7f0f025;
-    color: #f3fbff;
-    font-size: 1rem;
-  }
-  .cabecera nav.pestanas button:hover { background: #c7f0f041; }
-  .cabecera nav.pestanas button.activa { background: #e8f5f7; color: #0c2f3b; }
-  .cabecera .aviso { white-space: nowrap; margin: 0; }
-  @media (max-width: 1060px) {
-    .cabecera nav.pestanas { order: 1; width: 100%; justify-content: flex-start; margin: 0; }
-    .cabecera .aviso { margin-inline-start: auto; }
-  }
-  .marca-lema { margin: 3px 0 0; color: #c3e1ea; font-size: .875rem; line-height: 1.3; }
+  .cabecera-contenido { max-width: none; }
+  .marca-lema { margin: 4px 0 0; color: #c3e1ea; font-size: clamp(.95rem, 1.4vw, 1.125rem); line-height: 1.4; }
 </style>
 </head>
 <body>
 
 <header class="cabecera">
   <div class="cabecera-contenido">
+    <div class="cabecera-contexto">
+      <p>UMIP · Medición y Rendimiento de Terminales Portuarias</p>
+      <span class="aviso">Datos simulados</span>
+    </div>
     <div class="marca-patio">
       <span class="emblema-patio" role="img" aria-label="Tres contenedores y un espacio liberado">
         <span></span><span></span><span></span><span></span>
@@ -937,18 +908,17 @@
         <p class="marca-lema">Menos congestión, más capacidad.</p>
       </div>
     </div>
-    <nav class="pestanas" id="pestanas" aria-label="Módulos del dashboard">
-      <button data-mod="m1" class="activa">Mapa del patio</button>
-      <button data-mod="m2">Dwell time</button>
-      <button data-mod="m4">Simulador</button>
-      <button data-mod="m5">Mejora (A3)</button>
-      <button data-mod="m6">Camiones y citas</button>
-    </nav>
-    <span class="aviso">Datos simulados</span>
   </div>
 </header>
 
 <main class="contenido">
+<nav class="pestanas" id="pestanas" aria-label="Módulos del dashboard">
+  <button data-mod="m1" class="activa">Mapa del patio</button>
+  <button data-mod="m2">Dwell time</button>
+  <button data-mod="m4">Simulador</button>
+  <button data-mod="m5">Mejora (A3)</button>
+  <button data-mod="m6">Camiones y citas</button>
+</nav>
 <!-- ===== FILTROS GLOBALES ===== -->
 <details class="filtros-panel">
 <summary>Filtros del dashboard</summary>
