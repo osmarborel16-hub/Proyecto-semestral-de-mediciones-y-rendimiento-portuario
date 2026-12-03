@@ -1098,6 +1098,7 @@
   .formulas-kpi summary:focus-visible { outline: 2px solid #7fdaca; outline-offset: 3px; }
   .formulas-kpi dl { margin: 0; padding: 0 16px 16px; }
   .formulas-kpi dt { margin-top: 12px; font-weight: 700; color: #94f0df; }
+  .formulas-kpi small { color: #d7e7eb; font-weight: 400; }
   .formulas-kpi dd { margin: 4px 0 0; overflow-wrap: anywhere; }
 
 </style>
@@ -1243,20 +1244,20 @@
     <summary>Fórmulas de los KPI</summary>
     <dl>
       <dt>Capacidad operativa (TEU)</dt>
-      <dd>Por bloque: pilas × (alturas × filas − espacios reservados para maniobras) − espacios inoperativos. Capacidad del patio = suma de los seis bloques.</dd>
+      <dd>[Bloques × Stacks × (Tiers × Lanes − Shuffle slots)] − slots inoperativos. Por bloque se aplica con un bloque y sus espacios inoperativos.</dd>
       <dt>Inventario y ocupación (%)</dt>
       <dd>Inventario = suma de TEU presentes al cierre. Ocupación = inventario al cierre ÷ capacidad operativa × 100.</dd>
       <dt>Dwell time global (días)</dt>
-      <dd>Suma de días en patio de los contenedores que salieron ÷ número de contenedores que salieron.</dd>
+      <dd>Σ (dwell de cada categoría × contenedores que salieron de esa categoría) ÷ total de contenedores que salieron.</dd>
       <dt>Remanejos (%)</dt>
       <dd>Movimientos improductivos ÷ movimientos productivos × 100.</dd>
       <dt>Servicio en patio (min)</dt>
       <dd>Suma de minutos entre entrada al bloque y salida del bloque ÷ número de visitas. Visitas sobre la meta (%) = visitas con más de 25 minutos ÷ visitas totales × 100.</dd>
-      <dt>Antigüedad del inventario (%)</dt>
-      <dd>Contenedores presentes al cierre con edad mayor que el corte de días ÷ contenedores presentes al cierre × 100.</dd>
+      <dt>Antigüedad del inventario (contenedores)</dt>
+      <dd>Conteo de contenedores presentes al cierre que llevan más de X días en el patio. Como referencia para la meta, también se muestra el conteo ÷ total presente × 100.</dd>
       <dt>Días hasta alerta roja</dt>
       <dd>(Capacidad del patio × umbral rojo ÷ 100 − inventario al cierre) ÷ crecimiento diario estimado. Da cero si ya se alcanzó el umbral. Sin crecimiento positivo, se muestra «no crece».</dd>
-      <dt>Camiones del día</dt>
+      <dt>Camiones del día <small>· Cálculo complementario</small></dt>
       <dd>Conteo de visitas de camión registradas en el día seleccionado.</dd>
     </dl>
   </details>
@@ -1305,20 +1306,20 @@
   <details class="formulas-kpi">
     <summary>Fórmulas de los KPI</summary>
     <dl>
-      <dt>Permanencia individual (días)</dt>
+      <dt>Permanencia individual (días) <small>· Cálculo complementario</small></dt>
       <dd>Fecha y hora de salida − fecha y hora de entrada, expresadas en días.</dd>
       <dt>Dwell por categoría</dt>
       <dd>Suma de días en patio de los contenedores de la categoría que salieron ÷ número de salidas de esa categoría. Brecha = dwell − meta.</dd>
       <dt>Dwell global ponderado</dt>
-      <dd>Suma de días en patio de todos los contenedores que salieron ÷ total de salidas.</dd>
-      <dt>Promedio simple de referencia</dt>
+      <dd>Σ (dwell de cada categoría × contenedores que salieron de esa categoría) ÷ total de contenedores que salieron.</dd>
+      <dt>Promedio simple de referencia <small>· Cálculo complementario</small></dt>
       <dd>Suma de los dwell medios de las categorías con salidas ÷ número de categorías con salidas.</dd>
-      <dt>Llegadas por categoría (TEU/día)</dt>
+      <dt>Llegadas por categoría (TEU/día) <small>· Cálculo complementario</small></dt>
       <dd>TEU de la categoría que ingresaron en el rango ÷ número de días del rango.</dd>
-      <dt>Presión sobre el patio (TEU de más)</dt>
+      <dt>Presión sobre el patio (TEU de más) <small>· Cálculo complementario</small></dt>
       <dd>Llegadas medias diarias de la categoría × máximo entre cero y (dwell de la categoría − meta). Puntos de densidad = TEU de más ÷ capacidad operativa aplicable × 100.</dd>
       <dt>Antigüedad al cierre</dt>
-      <dd>Edad = cierre del día − entrada. Porcentaje sobre el corte = contenedores presentes con edad mayor que el corte ÷ total presente × 100. La gráfica cuenta los contenedores en cada tramo de edad.</dd>
+      <dd>Conteo de contenedores presentes al cierre que llevan más de X días en el patio. Edad = cierre del día − entrada. Como referencia para la meta, el porcentaje es el conteo ÷ total presente × 100. La gráfica cuenta los contenedores en cada tramo de edad.</dd>
     </dl>
   </details>
 </section>
@@ -1400,11 +1401,11 @@
       <dl>
         <dt>Remanejos por bloque, día o turno (%)</dt>
         <dd>Movimientos improductivos del grupo ÷ movimientos productivos del mismo grupo × 100.</dd>
-        <dt>Densidad frente a remanejos</dt>
+        <dt>Densidad frente a remanejos <small>· Cálculo complementario</small></dt>
         <dd>Cada punto cruza la ocupación al cierre del día anterior (TEU ÷ capacidad del bloque × 100) con el porcentaje de remanejos del bloque en el día analizado.</dd>
         <dt>Tiempo de servicio por hora, turno o bloque (min)</dt>
         <dd>Suma de minutos entre entrada y salida del bloque ÷ visitas del grupo. La hora corresponde a la entrada al bloque.</dd>
-        <dt>Visitas sobre la meta (%)</dt>
+        <dt>Visitas sobre la meta (%) <small>· Cálculo complementario</small></dt>
         <dd>Visitas con más de 25 minutos de servicio ÷ total de visitas × 100.</dd>
       </dl>
     </details>
@@ -1458,17 +1459,17 @@
   <details class="formulas-kpi">
     <summary>Fórmulas de los KPI</summary>
     <dl>
-      <dt>Crecimiento de inventario (TEU/día)</dt>
+      <dt>Crecimiento de inventario (TEU/día) <small>· Cálculo complementario</small></dt>
       <dd>Pendiente de la recta de mínimos cuadrados ajustada al inventario diario reciente.</dd>
-      <dt>Inventario proyectado por categoría</dt>
+      <dt>Inventario proyectado por categoría <small>· Cálculo complementario</small></dt>
       <dd>Máximo entre cero y la suma de inventario al corte, crecimiento diario × días proyectados, ajuste de permanencia y ajuste de buques.</dd>
-      <dt>Ajuste de permanencia y buques</dt>
+      <dt>Ajuste de permanencia y buques <small>· Cálculo complementario</small></dt>
       <dd>Permanencia: llegadas medias diarias × (dwell del escenario − dwell reciente) × factor gradual. Buques: cambio de TEU diarios de la categoría × dwell del escenario × factor gradual. El factor es el menor entre 1 y días proyectados ÷ el mayor entre 1 y el dwell del escenario.</dd>
       <dt>Densidad sin cambios y con escenario (%)</dt>
       <dd>Suma de inventarios proyectados por categoría ÷ capacidad operativa × 100.</dd>
       <dt>Días hasta alerta roja</dt>
       <dd>Tendencia actual: (capacidad × umbral rojo ÷ 100 − inventario al corte) ÷ crecimiento diario positivo. En el escenario se toma el primer día que supera el umbral. Si no cruza dentro de los 14 días y hay crecimiento positivo, se extrapola desde el último día proyectado.</dd>
-      <dt>TEU liberados</dt>
+      <dt>TEU liberados <small>· Cálculo complementario</small></dt>
       <dd>Inventario proyectado sin cambios − inventario proyectado con escenario en el mismo día.</dd>
     </dl>
   </details>
@@ -1583,21 +1584,21 @@
     <dl>
       <dt>Inventario y ocupación antes y después</dt>
       <dd>Inventario = suma de TEU presentes al cierre, con las salidas originales o con las fechas ajustadas por citas. Ocupación = inventario ÷ capacidad operativa × 100. TEU liberados = inventario antes − inventario después.</dd>
-      <dt>Permanencia media y atrasos</dt>
+      <dt>Permanencia media y atrasos <small>· Cálculo complementario</small></dt>
       <dd>Permanencia media por categoría = suma de (salida − entrada) ÷ salidas acumuladas. Atrasos al cierre = conteo de vacíos e importaciones presentes que superan el límite de su categoría.</dd>
-      <dt>Citas a tiempo y fuera de plazo</dt>
+      <dt>Citas a tiempo y fuera de plazo <small>· Cálculo complementario</small></dt>
       <dd>Fuera de plazo = suma de las citas tardías hasta el día elegido. A tiempo = total de citas acumuladas − citas tardías.</dd>
-      <dt>Presión sobre el patio (TEU de más)</dt>
+      <dt>Presión sobre el patio (TEU de más) <small>· Cálculo complementario</small></dt>
       <dd>Llegadas medias en TEU/día × máximo entre cero y (dwell reciente − meta), por categoría.</dd>
       <dt>Dwell global proyectado</dt>
       <dd>Suma de (dwell de cada categoría × salidas recientes de esa categoría) ÷ total de salidas recientes.</dd>
       <dt>Ocupación y días hasta alerta en la proyección</dt>
       <dd>Ocupación proyectada = TEU proyectados ÷ capacidad × 100. La alerta toma el primer día que supera el umbral, con extrapolación según el crecimiento reciente si queda fuera del horizonte. La tabla resta los 14 días al plazo del escenario para expresarlo desde el día proyectado, con mínimo de cero.</dd>
       <dt>Remanejos de referencia y proyectados (%)</dt>
-      <dd>Referencia = movimientos improductivos recientes ÷ productivos recientes × 100. Proyección = máximo entre cero y (referencia + estimación según densidad futura − estimación según densidad al corte). Se aplica tanto al escenario sin cambios como a la propuesta.</dd>
-      <dt>Cambio entre escenarios</dt>
+      <dd>Referencia = movimientos improductivos recientes ÷ productivos recientes × 100. La estimación del escenario usa el máximo entre cero y (referencia + estimación según densidad futura − estimación según densidad al corte). Se aplica tanto al escenario sin cambios como a la propuesta.</dd>
+      <dt>Cambio entre escenarios <small>· Cálculo complementario</small></dt>
       <dd>Cambio = valor con propuesta − valor de referencia de la comparación. Si los valores son porcentajes, se expresa en puntos porcentuales.</dd>
-      <dt>Tarifa progresiva (USD)</dt>
+      <dt>Tarifa progresiva (USD) <small>· Cálculo complementario</small></dt>
       <dd>Días cobrados del tramo 6–7 × su tarifa + días del tramo 8–10 × su tarifa + días desde el 11 × su tarifa. Los primeros cinco días tienen tarifa cero.</dd>
     </dl>
   </details>
@@ -1681,17 +1682,17 @@
   <details class="formulas-kpi">
     <summary>Fórmulas de los KPI</summary>
     <dl>
-      <dt>Camiones por hora (promedio diario)</dt>
+      <dt>Camiones por hora (promedio diario) <small>· Cálculo complementario</small></dt>
       <dd>Llegadas registradas o redistribuidas en esa hora ÷ días del rango. El pico es el mayor promedio horario del patio.</dd>
-      <dt>Camiones diarios con cita</dt>
+      <dt>Camiones diarios con cita <small>· Cálculo complementario</small></dt>
       <dd>Visitas elegibles del período × proporción con cita ÷ días del rango.</dd>
-      <dt>Servicio por visita con cita (min)</dt>
+      <dt>Servicio por visita con cita (min) <small>· Cálculo complementario</small></dt>
       <dd>Tiempo original + ajuste por cambio de carga horaria − ajuste por remanejos evitados en el retiro. El modelo aplica un mínimo y estima ambos ajustes con coeficientes de regresión.</dd>
       <dt>Servicio medio y visitas sobre la meta</dt>
       <dd>Promedio = suma ponderada de minutos de servicio ÷ visitas. Porcentaje sobre meta = visitas con más de 25 minutos ÷ visitas totales × 100. Los pesos reflejan la redistribución de las citas.</dd>
-      <dt>Horas-camión ahorradas al día</dt>
+      <dt>Horas-camión ahorradas al día <small>· Cálculo complementario</small></dt>
       <dd>(Promedio actual − promedio con citas) × visitas diarias filtradas ÷ 60. Un resultado negativo indica tiempo adicional.</dd>
-      <dt>Reducción de remanejos (%)</dt>
+      <dt>Reducción de remanejos (%) <small>· Cálculo complementario</small></dt>
       <dd>[1 − (remanejos estimados con citas ÷ máximo entre 1 y remanejos actuales)] × 100.</dd>
     </dl>
   </details>
