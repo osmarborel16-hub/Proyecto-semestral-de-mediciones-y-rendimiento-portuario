@@ -1101,22 +1101,23 @@
   #m4 .m4-salidas > div,
   #m4 .m4-salidas > .m4-kpi-hero,
   #m4 .m4-ajustes-dwell {
-    background: var(--datos-lila-claro);
-    color: var(--texto-sobre-lila);
+    background: transparent;
+    color: #f3f6ff;
   }
+  #m4 .m4-ajustes-buques { background: linear-gradient(145deg, #244e84, #142b50); }
   #m4 .m4-salidas .lbl,
-  #m4 .m4-ajustes-dwell .nota { color: var(--texto-sobre-lila); }
-  #m4 .m4-ajustes input[type="range"] { accent-color: #80639f; }
+  #m4 .m4-ajustes :is(.nota, .ref) { color: #dce6f8; }
+  #m4 .m4-ajustes input[type="range"] { accent-color: #72b5f8; }
   #m4 .m4-buques-controles :is(#m4-buques, #m4-teu) {
-    --inicio: #80639f;
-    --fin: #eadcf9;
+    --inicio: #3678c4;
+    --fin: #80caff;
   }
   #m4 .m4-ajustes #m4-restablecer {
-    background: var(--datos-lila-claro);
-    border-color: #d9c4fb;
-    color: #1d1431;
+    background: #25589c;
+    border-color: #81afe4;
+    color: #f3f6ff;
   }
-  #m4 .m4-ajustes #m4-restablecer:hover { background: #f7f1ff; }
+  #m4 .m4-ajustes #m4-restablecer:hover { background: #1a4278; }
   #m5 :is(.m5-preguntas > div, .m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi) :is(h3, h4, p, label, summary, dt, dd, small, output, strong),
   #m5 .m5-preguntas .pregunta,
   #m5 > .detalle-escenario > summary,
@@ -1127,7 +1128,6 @@
     color: var(--texto-sobre-lila);
   }
   #m5 .m5-remanejos .m5-rem-delta.aumento { color: #742818; }
-  #m4 .m4-ajustes #m4-restablecer { color: var(--texto-sobre-lila); }
 </style>
 </head>
 <body>
