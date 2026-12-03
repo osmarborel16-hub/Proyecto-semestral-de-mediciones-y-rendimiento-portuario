@@ -1010,10 +1010,12 @@
   .a3-ajustes :is(input[type="number"], select) { padding: 7px; border-radius: 6px; border: 1px solid #60a9b5; }
   .a3-tablero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 12px; align-items: start; }
   .a3-indicadores { display: grid; gap: 8px; }
-  .a3-indicadores > div, .a3-visor { background: #154c55; border: 1px solid #60a9b5; border-radius: 12px; padding: 12px; }
-  .a3-indicadores strong { display: block; color: #f5eed2; font-size: 1.35rem; }
-  .a3-indicadores span { color: #d2e4e8; font-size: .85rem; }
-  .a3-visor { min-width: 0; }
+  .a3-indicadores > div, .a3-visor { border: 1px solid #b3c4d5; border-radius: 12px; padding: 12px; }
+  #a3-kpis :is(strong, span) { color: #10182b; }
+  .a3-indicadores strong { display: block; font-size: 1.35rem; }
+  .a3-indicadores span { font-size: .85rem; }
+  .a3-visor { min-width: 0; background: transparent; }
+  #a3-patio3d { background: transparent; }
   #a3-patio3d svg { width: 100%; height: auto; display: block; }
   #a3-agenda { max-height: 300px; overflow: auto; }
   @media (max-width: 850px) {
