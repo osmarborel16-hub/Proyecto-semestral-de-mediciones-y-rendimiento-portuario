@@ -1070,7 +1070,7 @@
   #m5 .m5-preguntas > div,
   #m5 :is(.m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi),
   #m5 > .detalle-escenario,
-  #m5 :is(.a3-indicadores > div, .a3-visor, .a3-comparativa thead),
+  #m5 :is(.a3-indicadores > div, .a3-comparativa thead),
   #m4 .m4-ajustes-buques,
   #m4 .m4-ajustes .m4-categoria {
     background: var(--datos-lila-claro);
@@ -1079,6 +1079,8 @@
   #m5 :is(.a3-indicadores > div, .a3-visor, .a3-comparativa thead) {
     border-color: #bca8d4;
   }
+  #m5 .a3-visor { background: transparent; }
+  #m5 .a3-visor .nota { color: #e1ebfa; }
   #m5 .a3-indicadores :is(strong, span),
   #m5 .formulas-kpi :is(dt, small),
   #m5 .m5-remanejos :is(p, .m5-rem-delta),
@@ -1111,7 +1113,7 @@
     color: #1d1431;
   }
   #m4 .m4-ajustes #m4-restablecer:hover { background: #f7f1ff; }
-  #m5 :is(.m5-preguntas > div, .m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi, .a3-visor) :is(h3, h4, p, label, summary, dt, dd, small, output, strong),
+  #m5 :is(.m5-preguntas > div, .m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi) :is(h3, h4, p, label, summary, dt, dd, small, output, strong),
   #m5 .m5-preguntas .pregunta,
   #m5 > .detalle-escenario > summary,
   #m5 > .detalle-escenario :is(.nota, td, th),
