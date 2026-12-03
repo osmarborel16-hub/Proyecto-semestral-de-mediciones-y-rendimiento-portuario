@@ -537,10 +537,7 @@
     #m2-barras .barra-dwell { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     #m2-barras .barra-dwell .valor { text-align: left; }
   }
-  #m4 {
-    background: linear-gradient(145deg, #102630, #0b353d);
-    color: #fff;
-  }
+  #m4 { color: #fff; }
   #m4 > h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
   #m4 > .nota { color: #dfedf6; margin-bottom: 18px; }
   #m4 .m4-salidas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -1001,7 +998,10 @@
       linear-gradient(145deg, #111f3c 14%, #080f22 79%);
     background-attachment: fixed;
   }
-  #m2, #m4 { background: linear-gradient(145deg, #152849, #0c172e); }
+  #m2 { background: linear-gradient(145deg, #152849, #0c172e); }
+  #m4, #m5 { background: transparent; border-color: transparent; box-shadow: none; }
+  #m5 > :is(h2, h3) { color: #f3f6ff; }
+  #m5 > .escenario-intro { color: #dce6f8; }
   nav.pestanas button.activa { background: #f5eed2; color: #102630; }
   .cabecera .aviso, .marca-lema { color: #f5eed2; }
   #m4 .m4-ajustes { --acento: #60a9b5; }
