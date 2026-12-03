@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@72,900,90,1&amp;display=swap">
 <title>Patio en Flujo · Dashboard portuario</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -14,7 +14,7 @@
     --verde: #0ca30c; --amarillo: #fab219; --rojo: #b51a2b; --gris: #8a96a3;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--fondo); color: var(--texto); }
+  body { margin: 0; font-family: "Josefin Sans", "Segoe UI", Arial, sans-serif; background: var(--fondo); color: var(--texto); }
   .cabecera {
     color: white;
     background: linear-gradient(112deg, #09182b 20%, #102c43 68%, #145669);
@@ -464,15 +464,17 @@
     #m3-tabla-dia th:nth-child(2) { width: 24%; }
     #m3-tabla-servicio th:first-child { width: 30%; }
   }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: "Lato", "Segoe UI", Arial, sans-serif;
+  section.modulo :is(h2, h3, h4, h5, h6),
+  .dialogo-remanejos :is(h2, h3, h4, h5, h6),
+  nav.pestanas button {
+    font-family: "Sunborn Sans One", "Sunborn Sans", "Josefin Sans", sans-serif;
+    font-weight: 700;
   }
   .cabecera h1 {
     font-weight: 400;
     letter-spacing: -.025em;
     line-height: 1.04;
   }
-  section.modulo > h2, .dialogo-cabecera h2 { font-weight: 400; }
   .marca-patio {
     display: flex;
     align-items: center;
@@ -2484,7 +2486,7 @@ function renderPatio3D(dia, f, escenario = null) {
       <text x="${CW - 14}" y="45" font-size="12" fill="#8aa3c4" text-anchor="end">${k.meta.split(' · ')[0]}</text></g>`).join('')}</g>`;
 
   document.getElementById(escenario ? 'a3-patio3d' : 'm1-patio3d').innerHTML =
-    `<svg viewBox="${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Patio en 3D, día ${dia}">
+    `<svg viewBox="${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}" xmlns="http://www.w3.org/2000/svg" font-family="Josefin Sans, Segoe UI, Arial, sans-serif" role="img" aria-label="Patio en 3D, día ${dia}">
       <defs><filter id="${idBrillo}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
       ${suelo}${bloques}${muelle}<g filter="url(#${idBrillo})">${gruas}</g>${etiquetas}${hud}${escenario ? '' : panelKPI}</svg>`;
   if (escenario) return;
@@ -3707,6 +3709,8 @@ function renderTodo() {
   renderModulo4(); renderModulo5(); renderModulo6();
 }
 document.querySelectorAll('.filtros select, .filtros input').forEach(el => el.addEventListener('change', renderTodo));
+
+if (typeof Chart !== 'undefined') Chart.defaults.font.family = '"Josefin Sans", "Segoe UI", Arial, sans-serif';
 
 generarDatos();
 indexarDatos();
