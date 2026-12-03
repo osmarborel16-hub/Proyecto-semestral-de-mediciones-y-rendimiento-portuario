@@ -1071,7 +1071,8 @@
   #m5 :is(.m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi),
   #m5 > .detalle-escenario,
   #m5 :is(.a3-indicadores > div, .a3-comparativa thead),
-  #m4 :is(.m4-panel-grafica, .m4-panel.m4-resultados, .formulas-kpi) {
+  #m4 .m4-ajustes-buques,
+  #m4 .m4-ajustes .m4-categoria {
     background: var(--datos-lila-claro);
     color: var(--texto-sobre-lila);
   }
@@ -1082,47 +1083,48 @@
   #m5 .a3-visor .nota { color: #e1ebfa; }
   #m5 .a3-indicadores :is(strong, span),
   #m5 .formulas-kpi :is(dt, small),
-  #m5 .m5-remanejos :is(p, .m5-rem-delta) {
+  #m5 .m5-remanejos :is(p, .m5-rem-delta),
+  #m4 .m4-ajustes-buques :is(.nota, .ref),
+  #m4 .m4-ajustes .m4-categoria .ref {
     color: var(--texto-sobre-lila);
   }
   #m5 .m5-remanejos .m5-rem-delta.aumento { color: #8a291e; }
   #m5 .m5-rem-pista { background: #17213b26; }
   #m5 .m5-rem-meta { border-color: #211a38; }
-  #m4 .m4-ajustes-buques,
-  #m4 .m4-ajustes .m4-categoria {
+  #m4 :is(.m4-panel-grafica, .m4-panel.m4-resultados, .formulas-kpi) {
     background: linear-gradient(145deg, #111f3c, #080f22);
     color: #f3f6ff;
   }
   #m4 .m4-salidas > div,
   #m4 .m4-salidas > .m4-kpi-hero,
   #m4 .m4-ajustes-dwell {
-    background: transparent;
-    color: #f3f6ff;
+    background: var(--datos-lila-claro);
+    color: var(--texto-sobre-lila);
   }
-  #m4 .m4-salidas .lbl { color: #dce6f8; }
-  #m4 .m4-ajustes input[type="range"] { accent-color: #71aef7; }
+  #m4 .m4-salidas .lbl,
+  #m4 .m4-ajustes-dwell .nota { color: var(--texto-sobre-lila); }
+  #m4 .m4-ajustes input[type="range"] { accent-color: #80639f; }
   #m4 .m4-buques-controles :is(#m4-buques, #m4-teu) {
-    --inicio: #326db6;
-    --fin: #94caff;
+    --inicio: #80639f;
+    --fin: #eadcf9;
   }
   #m4 .m4-ajustes #m4-restablecer {
-    background: #244e84;
-    border-color: #81afe4;
-    color: #f3f6ff;
+    background: var(--datos-lila-claro);
+    border-color: #d9c4fb;
+    color: #1d1431;
   }
-  #m4 .m4-ajustes #m4-restablecer:hover { background: #3167a9; }
+  #m4 .m4-ajustes #m4-restablecer:hover { background: #f7f1ff; }
   #m5 :is(.m5-preguntas > div, .m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi) :is(h3, h4, p, label, summary, dt, dd, small, output, strong),
   #m5 .m5-preguntas .pregunta,
   #m5 > .detalle-escenario > summary,
   #m5 > .detalle-escenario :is(.nota, td, th),
-  #m5 .a3-comparativa thead th {
+  #m5 .a3-comparativa thead th,
+  #m4 .m4-ajustes-buques :is(h3, label, strong, .nota, .ref),
+  #m4 .m4-ajustes .m4-categoria :is(label, strong, .ref) {
     color: var(--texto-sobre-lila);
   }
   #m5 .m5-remanejos .m5-rem-delta.aumento { color: #742818; }
-  #m4 :is(.m4-panel-grafica, .m4-resultados, .formulas-kpi) :is(summary, .nota, .pendiente, dt, small) {
-    color: var(--texto-sobre-lila);
-  }
-  #m4 .m4-panel-grafica :is(th, td) { border-color: #bca8d4; }
+  #m4 .m4-ajustes #m4-restablecer { color: var(--texto-sobre-lila); }
 </style>
 </head>
 <body>
@@ -3191,15 +3193,15 @@ function renderModulo4() {
     graficoM4 = new Chart(document.getElementById('m4-grafico'), {
       type: 'line',
       data: { labels: etiquetas, datasets: [
-        { label: 'Real', data: real, borderColor: '#16559f', backgroundColor: degradado('#399cff41'), fill: 'start', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: 0.2 },
-        { label: 'Proyección sin cambios', data: proy(base), borderColor: '#355376', backgroundColor: '#355376', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 5 },
-        { label: 'Proyección con el escenario', data: proy(esc), borderColor: '#9c3b16', backgroundColor: degradado('#d35a272b'), fill: 'start', borderWidth: 3, pointRadius: 0, pointHoverRadius: 5 },
-        umbral('Umbral amarillo', UMBRALES.amarillo, { ...ESTILO_UMBRAL.amarillo, color: '#815b00' }), umbral('Umbral rojo', UMBRALES.rojo, { ...ESTILO_UMBRAL.rojo, color: '#a12645' })
+        { label: 'Real', data: real, borderColor: '#65bdff', backgroundColor: degradado('#399cff70'), fill: 'start', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: 0.2 },
+        { label: 'Proyección sin cambios', data: proy(base), borderColor: '#a6d7ff', backgroundColor: '#a6d7ff', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 5 },
+        { label: 'Proyección con el escenario', data: proy(esc), borderColor: '#ffab75', backgroundColor: degradado('#ff8f535c'), fill: 'start', borderWidth: 3, pointRadius: 0, pointHoverRadius: 5 },
+        umbral('Umbral amarillo', UMBRALES.amarillo, { ...ESTILO_UMBRAL.amarillo, color: '#f7cf6a' }), umbral('Umbral rojo', UMBRALES.rojo, { ...ESTILO_UMBRAL.rojo, color: '#ff7d96' })
       ] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
-        scales: { y: { suggestedMin: 40, suggestedMax: 100, title: { display: true, text: 'Densidad (%)', color: '#26334a' }, grid: { color: '#26334a26' }, ticks: { color: '#26334a', callback: v => v + ' %' } },
-                  x: { title: { display: true, text: 'Día', color: '#26334a' }, grid: { display: false }, ticks: { color: '#26334a', maxRotation: 0, autoSkip: true, maxTicksLimit: 15 } } },
-        plugins: { legend: { position: 'bottom', labels: { color: '#26334a', boxWidth: 18, boxHeight: 2,
+        scales: { y: { suggestedMin: 40, suggestedMax: 100, title: { display: true, text: 'Densidad (%)', color: '#c1d7ec' }, grid: { color: '#ffffff20' }, ticks: { color: '#c1d7ec', callback: v => v + ' %' } },
+                  x: { title: { display: true, text: 'Día', color: '#c1d7ec' }, grid: { display: false }, ticks: { color: '#c1d7ec', maxRotation: 0, autoSkip: true, maxTicksLimit: 15 } } },
+        plugins: { legend: { position: 'bottom', labels: { color: '#e1effc', boxWidth: 18, boxHeight: 2,
             generateLabels: (chart) => Chart.defaults.plugins.legend.labels.generateLabels(chart).map(l => { const ds = chart.data.datasets[l.datasetIndex]; return { ...l, fillStyle: ds.borderColor, lineDash: ds.borderDash || [] }; }) } },
           tooltip: { filter: it => !it.dataset.label.startsWith('Umbral') && it.parsed.y !== null,
             callbacks: { title: it => `Día ${it[0].label}${+it[0].label > cal.corte ? ' (proyectado)' : ''}`, label: it => ` ${it.dataset.label}: ${fmt(it.parsed.y)} %` } },
@@ -3212,14 +3214,14 @@ function renderModulo4() {
         if (inicio >= right) return;
         const ctx = chart.ctx;
         ctx.save();
-        ctx.fillStyle = '#634e9021';
+        ctx.fillStyle = '#020b1890';
         ctx.fillRect(inicio, top, right - inicio, bottom - top);
         ctx.restore();
       }, afterDatasetsDraw(chart, _a, o) {
         const i = chart.data.labels.indexOf(o.dia); if (i < 0) return;
         const x = chart.scales.x.getPixelForValue(i), { top, bottom } = chart.chartArea, ctx = chart.ctx;
-        ctx.save(); ctx.strokeStyle = '#624c86'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
-        ctx.setLineDash([]); ctx.fillStyle = '#26334a'; ctx.font = '11px Segoe UI, Arial'; ctx.fillText('hoy (día de corte)', x + 4, top + 12); ctx.restore(); } }]
+        ctx.save(); ctx.strokeStyle = '#abc9e4'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = '#d6e7f9'; ctx.font = '11px Segoe UI, Arial'; ctx.fillText('hoy (día de corte)', x + 4, top + 12); ctx.restore(); } }]
     });
   }
 
