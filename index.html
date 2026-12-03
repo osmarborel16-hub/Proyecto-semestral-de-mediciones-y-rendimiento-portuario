@@ -1085,13 +1085,18 @@
     background: #554071;
     border-color: #9276b0;
   }
-  #m4 .m4-salidas > div,
   #m4 :is(.m4-panel-grafica, .m4-panel.m4-resultados, .formulas-kpi) {
     background: linear-gradient(145deg, #111f3c, #080f22);
     color: #f3f6ff;
   }
+  #m4 .m4-salidas > div,
+  #m4 .m4-salidas > .m4-kpi-hero,
+  #m4 .m4-ajustes-dwell {
+    background: transparent;
+    color: #f3f6ff;
+  }
   #m4 .m4-salidas .lbl { color: #dce6f8; }
-  #m4 .m4-ajustes { background: var(--datos-lila-oscuro); }
+  #m4 .m4-ajustes-buques { background: var(--datos-lila-oscuro); }
   #m4 .m4-ajustes .m4-categoria { background: #564073; }
   #m4 .m4-ajustes input[type="range"] { accent-color: #c8a4ff; }
   #m4 .m4-buques-controles :is(#m4-buques, #m4-teu) {
