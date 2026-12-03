@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@72,900,90,1&amp;display=swap">
 <title>Patio en Flujo · Dashboard portuario</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
@@ -464,8 +463,6 @@
     #m3-tabla-dia th:nth-child(2) { width: 24%; }
     #m3-tabla-servicio th:first-child { width: 30%; }
   }
-  section.modulo :is(h2, h3, h4, h5, h6),
-  .dialogo-remanejos :is(h2, h3, h4, h5, h6),
   nav.pestanas button {
     font-family: "Sunborn Sans One", "Sunborn Sans", "Josefin Sans", sans-serif;
     font-weight: 700;
@@ -481,13 +478,7 @@
     gap: clamp(12px, 2vw, 22px);
     margin-top: 16px;
   }
-  .marca-patio h1 {
-    margin-top: 0;
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 900;
-    letter-spacing: -.04em;
-    line-height: 1;
-  }
+  .marca-patio h1 { margin-top: 0; }
   @media (max-width: 550px) {
     .marca-patio { align-items: flex-start; }
   }
@@ -1067,6 +1058,16 @@
     filter: drop-shadow(0 4px 10px #168ddd36);
   }
 
+  body .cabecera .marca-patio h1,
+  body section.modulo :is(h2, h3, h4, h5, h6),
+  body .dialogo-remanejos :is(h2, h3, h4, h5, h6),
+  body #m5 .a3 .titulo-a3 {
+    font-family: "Sunborn Sans One", "Sunborn Sans", "Josefin Sans", sans-serif;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
 </style>
 </head>
 <body>
