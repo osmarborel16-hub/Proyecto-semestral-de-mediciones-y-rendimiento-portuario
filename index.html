@@ -1447,7 +1447,7 @@
     <h3 id="a3-historico-titulo">Patio con la mejora aplicada · 60 días</h3>
     <p class="nota">Mismas entradas y bloques de la simulación original. Se adelantan retiros de vacíos e importación según el cupo de citas.</p>
     <div class="a3-ajustes">
-      <label>Máximo de vacíos (días)<input id="a3-max-vac" type="number" min="2" max="60" step="1" value="7"></label>
+      <label>Estadía libre de vacíos (días)<input id="a3-max-vac" type="number" min="2" max="60" step="1" value="5"></label>
       <label>Máximo de importación (días)<input id="a3-max-imp" type="number" min="2" max="60" step="1" value="5"></label>
       <label>Cupo adicional (citas por día)<input id="a3-cupo" type="number" min="0" max="500" step="1" value="24"></label>
       <label>Día del patio <output id="a3-dia-txt" for="a3-dia">60</output><input id="a3-dia" type="range" min="1" max="60" value="60"></label>
@@ -1493,7 +1493,7 @@
   <div class="m5-selector" hidden>
     <label>Propuesta a evaluar
       <select id="m5-propuesta">
-        <option value="vacios">Evacuar vacíos hasta su meta de dwell (7 días)</option>
+        <option value="vacios">Evacuar vacíos con 5 días libres</option>
         <option value="tiempoLibre">Reducir el tiempo libre de importación (dwell → 5 días)</option>
         <option value="combinada" selected>Combinada: evacuar vacíos + reducir tiempo libre</option>
         <option value="simulador">Usar el escenario armado en el Módulo 4</option>
@@ -1522,7 +1522,7 @@
         <p><strong>Servicio al cliente y garita.</strong> Confirmar el plazo libre del piloto, avisar al liberar la carga y asignar citas antes del vencimiento. Registrar por separado las retenciones aduaneras.</p>
         <label><input type="checkbox"> Avisos enviados y retiros registrados</label></li>
       <li><span class="m5-plan-plazo">Día 14</span><h4>Evaluar el piloto</h4>
-        <p><strong>Jefatura de operaciones.</strong> Comparar la ocupación, los remanejos y la permanencia con el día de corte. Metas de permanencia: 7 días para vacíos y 5 para importación.</p>
+        <p><strong>Jefatura de operaciones.</strong> Comparar la ocupación, los remanejos y la permanencia con el día de corte. Plazo libre del piloto: 5 días para vacíos e importación.</p>
         <label><input type="checkbox"> Resultados contrastados con las metas</label></li>
     </ol>
     <p class="nota">Las casillas sirven para revisar el plan en pantalla. La tabla siguiente muestra la proyección del escenario seleccionado con datos simulados.</p>
@@ -3186,17 +3186,18 @@ document.getElementById('m4-teu').addEventListener('input', (e) => { ESCENARIO.t
 document.getElementById('m4-restablecer').addEventListener('click', () => { ESCENARIO.tocado = false; ESCENARIO.corte = null; renderModulo4(); renderModulo5(); });
 
 /* ---------- MÓDULO 5 · MEJORA (A3) (Osmar Chiari) ---------- */
+const DIAS_LIBRES_VACIOS_A3 = 5;
 function escenarioPropuesta(cal, tipo) {
   const e = escenarioBase(cal);
-  if (tipo === 'vacios' || tipo === 'combinada') e.dwell.VAC = Math.min(cal.cat.VAC.W, METAS.dwell.VAC);
+  if (tipo === 'vacios' || tipo === 'combinada') e.dwell.VAC = Math.min(cal.cat.VAC.W, DIAS_LIBRES_VACIOS_A3);
   if (tipo === 'tiempoLibre' || tipo === 'combinada') e.dwell.IMP = Math.min(cal.cat.IMP.W, METAS.dwell.IMP);
   if (tipo === 'simulador') return escenarioActual(cal);
   return e;
 }
 const NOMBRE_PROPUESTA = {
-  vacios: 'Evacuar vacíos hasta 7 días de dwell',
+  vacios: 'Evacuar vacíos con 5 días libres',
   tiempoLibre: 'Reducir el tiempo libre de importación (dwell 5 días)',
-  combinada: 'Evacuar vacíos (7 días) + reducir el tiempo libre de importación (5 días)',
+  combinada: 'Evacuar vacíos (5 días libres) + reducir el tiempo libre de importación (5 días)',
   simulador: 'Escenario armado en el Módulo 4'
 };
 
@@ -3250,7 +3251,7 @@ function renderHistoricoA3() {
     const numero = campo.valueAsNumber;
     return Math.min(+campo.max, Math.max(+campo.min, Math.round(Number.isFinite(numero) ? numero : fallback)));
   };
-  const vac = valor('a3-max-vac', 7), imp = valor('a3-max-imp', 5), cupo = valor('a3-cupo', 24);
+  const vac = valor('a3-max-vac', DIAS_LIBRES_VACIOS_A3), imp = valor('a3-max-imp', 5), cupo = valor('a3-cupo', 24);
   const clave = [vac, imp, cupo].join('/');
   if (resultadoHistoricoA3?.clave !== clave) {
     resultadoHistoricoA3 = { clave, ...simularCitasA3(CONT, { VAC: vac, IMP: imp }, cupo, SIM.dias) };
@@ -3400,9 +3401,9 @@ function renderModulo5() {
   /* Ficha A3 */
   const kpisSeguimiento = ['Yard Density (diaria, por bloque)', 'Dwell time de vacíos e importación (semanal)', 'Remanejos (diario)', 'Días hasta alerta roja (diario)', 'Antigüedad > 10 días (semanal)'];
   const acciones = {
-    vacios: ['Acordar con la naviera una cuota mínima de evacuación de vacíos por buque', 'Lista diaria de vacíos con más de 7 días (sale del Módulo 2)', 'Cobro de almacenaje a vacíos que superen 7 días'],
+    vacios: ['Acordar con la naviera una cuota mínima de evacuación de vacíos por buque', 'Lista diaria de vacíos próximos al vencimiento y de los que ya superaron los 5 días', 'Fin del plazo gratuito de vacíos al concluir el quinto día'],
     tiempoLibre: ['Reducir el tiempo libre de almacenaje de importación de forma escalonada', 'Avisar a agentes y consignatarios con dos semanas de anticipación', 'Tarifa creciente desde el día 6'],
-    combinada: ['Cuota mínima de evacuación de vacíos por buque con la naviera', 'Reducir el tiempo libre de importación a 5 días, con tarifa creciente desde el día 6', 'Lista diaria de contenedores envejecidos (Módulo 2) para retiro prioritario'],
+    combinada: ['Cuota mínima de evacuación de vacíos por buque, con 5 días libres', 'Reducir el tiempo libre de importación a 5 días, con tarifa creciente desde el día 6', 'Lista diaria de contenedores envejecidos (Módulo 2) para retiro prioritario'],
     simulador: ['Aplicar los supuestos del escenario del Módulo 4', 'Definir con operaciones qué medida concreta logra cada cambio de dwell', 'Seguir los KPI semanalmente']
   }[tipo];
   document.getElementById('m5-a3').innerHTML = `
