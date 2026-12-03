@@ -1059,8 +1059,8 @@
   }
 
   body .cabecera .marca-patio h1,
-  body section.modulo :is(h2, h3, h4, h5, h6),
-  body .dialogo-remanejos :is(h2, h3, h4, h5, h6),
+  body section.modulo:is(#m1, #m2, #m4, #m5, #m6) :is(h2, h3, h4, h5, h6),
+  body dialog#m3.dialogo-remanejos :is(h2, h3, h4, h5, h6),
   body #m5 .a3 .titulo-a3 {
     font-family: "Sunborn Sans One", "Sunborn Sans", "Josefin Sans", sans-serif;
     font-size: clamp(1.25rem, 2.4vw, 1.75rem);
