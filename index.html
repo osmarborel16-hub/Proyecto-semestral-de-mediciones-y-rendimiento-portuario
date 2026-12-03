@@ -990,11 +990,7 @@
     background-attachment: fixed;
   }
   #m2 { background: linear-gradient(145deg, #152849, #0c172e); }
-  #m4, #m5 {
-    background: linear-gradient(145deg, #895bcc54, #895bcc26 65%, #895bcc15);
-    border-color: #895bcc66;
-    box-shadow: none;
-  }
+  #m4, #m5 { background: transparent; border-color: transparent; box-shadow: none; }
   #m5 > :is(h2, h3) { color: #f3f6ff; }
   #m5 > .escenario-intro { color: #dce6f8; }
   nav.pestanas button.activa { background: #f5eed2; color: #102630; }
@@ -1071,6 +1067,26 @@
     font-weight: 700;
     letter-spacing: -.02em;
     line-height: 1.15;
+  }
+  #m4, #m5 {
+    --datos-lila-claro: linear-gradient(145deg, #f7f1ff, #eadcf9);
+    --datos-lila-oscuro: linear-gradient(145deg, #45305e, #211a38);
+  }
+  #m4 .m4-salidas > div:not(.m4-kpi-hero),
+  #m5 .m5-preguntas > div,
+  #m5 :is(.m5-plan, .a3-tarifa),
+  #m5 > .detalle-escenario {
+    background: var(--datos-lila-claro);
+  }
+  #m4 .m4-salidas > .m4-kpi-hero,
+  #m4 :is(.m4-ajustes, .m4-panel-grafica, .m4-panel.m4-resultados),
+  #m5 :is(.a3-historico, .m5-remanejos),
+  :is(#m4, #m5) .formulas-kpi {
+    background: var(--datos-lila-oscuro);
+  }
+  #m5 :is(.a3-indicadores > div, .a3-visor, .a3-comparativa thead) {
+    background: #554071;
+    border-color: #9276b0;
   }
 </style>
 </head>
