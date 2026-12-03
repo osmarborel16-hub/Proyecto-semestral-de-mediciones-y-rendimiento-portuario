@@ -918,6 +918,27 @@
     box-shadow: 0 6px 16px -6px #0b353d40;
     transition: transform .15s ease, box-shadow .15s ease;
   }
+  #m5 .m5-remanejos {
+    margin: 16px 0;
+    padding: clamp(14px, 2.5vw, 26px);
+    border: 1px solid #448387;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #102b35, #16454c);
+    color: #f5fafa;
+  }
+  #m5 .m5-remanejos h3 { margin: 0 0 6px; color: inherit; }
+  #m5 .m5-remanejos p { margin: 8px 0; color: #d3e7e9; }
+  #m5 .m5-remanejos .m5-rem-delta { color: #94f0df; font-size: 1.2rem; font-weight: 700; }
+  #m5 .m5-remanejos .m5-rem-delta.aumento { color: #ffd389; }
+  #m5 .m5-rem-fila { margin-top: 12px; }
+  #m5 .m5-rem-etiqueta { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  #m5 .m5-rem-etiqueta strong { font-size: 1.4rem; }
+  #m5 .m5-rem-pista { position: relative; height: 9px; margin-top: 4px; border-radius: 8px; background: #ffffff23; }
+  #m5 .m5-rem-barra { display: block; height: 100%; border-radius: inherit; background: #a6bac3; }
+  #m5 .m5-rem-fila.sin-cambios .m5-rem-barra { background: #ebae29; }
+  #m5 .m5-rem-fila.con-mejora .m5-rem-barra { background: #55d9c4; }
+  #m5 .m5-rem-meta { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed #fff; }
+
   #m5 .m5-preguntas > div:nth-child(2) { border-top-color: #ebae29; }
   #m5 .m5-preguntas > div:nth-child(3) { border-top-color: #23606b; }
   #m5 .m5-preguntas > div:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px #0b353d55; }
@@ -1430,6 +1451,11 @@
       </select>
     </label>
   </div>
+
+  <section class="m5-remanejos" aria-labelledby="m5-remanejos-titulo">
+    <h3 id="m5-remanejos-titulo">Cómo cambian los remanejos</h3>
+    <div id="m5-remanejos-resumen" aria-live="polite"></div>
+  </section>
 
   <div class="m5-preguntas" id="m5-preguntas"></div>
 
@@ -3245,6 +3271,27 @@ function renderModulo5() {
   const remModelo = (d) => remanejosEsperados(d, rel);
   const remEsp = (d) => remHoy === null || remModelo(d) === null ? null : Math.max(0, remHoy + remModelo(d) - remModelo(dHoy));
   const remBase = remEsp(dBase), remProp = remEsp(dProp);
+  const horizonte = cal.corte + HORIZONTE;
+  const escalaRem = Math.max(METAS.remanejoAmarillo, remHoy ?? 0, remBase ?? 0, remProp ?? 0);
+  const metaRem = METAS.remanejo / escalaRem * 100;
+  const filaRem = (label, valor, clase) => `<div class="m5-rem-fila ${clase}">
+    <div class="m5-rem-etiqueta"><span>${label}</span><strong>${valor === null ? '—' : fmt(valor) + ' %'}</strong></div>
+    ${valor === null ? '' : `<div class="m5-rem-pista" aria-hidden="true">
+      <span class="m5-rem-barra" style="width:${valor / escalaRem * 100}%"></span>
+      <span class="m5-rem-meta" style="left:${metaRem}%"></span>
+    </div>`}
+  </div>`;
+  const deltaRem = remBase === null || remProp === null ? null : Math.round((remProp - remBase) * 10) / 10;
+  const resumenRem = deltaRem === null ? 'Datos insuficientes para estimar el cambio'
+    : deltaRem === 0 ? 'Sin cambio estimado al cierre'
+    : `${fmt(Math.abs(deltaRem))} puntos porcentuales ${deltaRem < 0 ? 'menos' : 'más'} con la propuesta`;
+  document.getElementById('m5-remanejos-resumen').innerHTML = `
+    <p class="m5-rem-delta ${deltaRem > 0 ? 'aumento' : ''}">${resumenRem}</p>
+    ${filaRem(`Referencia simulada · días ${cal.ini + 1}–${cal.corte}`, remHoy, '')}
+    ${filaRem(`Día ${horizonte} · Sin cambios`, remBase, 'sin-cambios')}
+    ${filaRem(`Día ${horizonte} · Con la propuesta`, remProp, 'con-mejora')}
+    <p>Línea punteada: meta ≤ ${METAS.remanejo} %. Las proyecciones se estiman a partir de la ocupación del patio.</p>`;
+
   // Dwell global ponderado con la propuesta (mismos contenedores, dwell nuevo)
   const nTot = cats.reduce((a, c) => a + cal.cat[c].n, 0);
   const dwG = (dw) => nTot ? cats.reduce((a, c) => a + cal.cat[c].n * dw[c], 0) / nTot : null;
