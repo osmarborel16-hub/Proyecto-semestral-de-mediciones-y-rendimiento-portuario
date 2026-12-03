@@ -1065,7 +1065,7 @@
   }
   #m4, #m5 {
     --datos-lila-claro: linear-gradient(145deg, #f7f1ff, #eadcf9);
-    --texto-sobre-lila: #211a38;
+    --texto-sobre-lila: #10182b;
   }
   #m5 .m5-preguntas > div,
   #m5 :is(.m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi),
@@ -1111,6 +1111,17 @@
     color: #1d1431;
   }
   #m4 .m4-ajustes #m4-restablecer:hover { background: #f7f1ff; }
+  #m5 :is(.m5-preguntas > div, .m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi, .a3-visor) :is(h3, h4, p, label, summary, dt, dd, small, output, strong),
+  #m5 .m5-preguntas .pregunta,
+  #m5 > .detalle-escenario > summary,
+  #m5 > .detalle-escenario :is(.nota, td, th),
+  #m5 .a3-comparativa thead th,
+  #m4 .m4-ajustes-buques :is(h3, label, strong, .nota, .ref),
+  #m4 .m4-ajustes .m4-categoria :is(label, strong, .ref) {
+    color: var(--texto-sobre-lila);
+  }
+  #m5 .m5-remanejos .m5-rem-delta.aumento { color: #742818; }
+  #m4 .m4-ajustes #m4-restablecer { color: var(--texto-sobre-lila); }
 </style>
 </head>
 <body>
