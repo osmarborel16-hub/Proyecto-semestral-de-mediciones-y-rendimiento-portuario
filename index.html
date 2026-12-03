@@ -1108,6 +1108,25 @@
   }
   #a3-patio3d .patio-rotulo-dia text:not(:first-child),
   #a3-patio3d .patio-etiqueta-exterior { font-size: 16px; }
+  .a3-visor-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 8px;
+  }
+  #a3-vista {
+    padding: 8px 12px;
+    border: 1px solid #96b7e5;
+    border-radius: 9px;
+    background: #e4ecf4;
+    color: #10182b;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #a3-vista:hover { background: #cddff4; }
+  #a3-vista:focus-visible { outline: 2px solid #b7d3ff; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -1492,12 +1511,14 @@
       <label>Máximo de importación (días)<input id="a3-max-imp" type="number" min="2" max="60" step="1" value="5"></label>
       <label>Cupo adicional (citas por día)<input id="a3-cupo" type="number" min="0" max="500" step="1" value="24"></label>
       <label>Día del patio <output id="a3-dia-txt" for="a3-dia">60</output><input id="a3-dia" type="range" min="1" max="60" value="60"></label>
-      <label>Vista del patio<select id="a3-vista"><option value="mejora">Con la mejora</option><option value="base">Original</option></select></label>
     </div>
     <div class="a3-tablero">
       <div class="a3-indicadores" id="a3-kpis"></div>
       <div class="a3-visor">
-        <h4 id="a3-mapa-titulo">Distribución por bloque</h4>
+        <div class="a3-visor-cabecera">
+          <h4 id="a3-mapa-titulo" aria-live="polite">Distribución por bloque</h4>
+          <button type="button" id="a3-vista" value="mejora" aria-controls="a3-patio3d">Ver patio antes de la mejora</button>
+        </div>
         <div id="a3-patio3d"></div>
         <p class="nota" id="a3-mapa-nota">La ubicación por bloque se conserva y la distribución de las pilas es ilustrativa.</p>
       </div>
@@ -3304,7 +3325,9 @@ function renderHistoricoA3() {
         ? Object.values(ocupacion[fecha][b] || {}).reduce((a, n) => a + n, 0)
         : (ocupacion[fecha][b]?.[categoria] || 0)), 0);
   const original = inventarioTEU(dia), escenario = inventario();
-  const base = document.getElementById('a3-vista').value === 'base';
+  const vista = document.getElementById('a3-vista');
+  const base = vista.value === 'base';
+  vista.textContent = base ? 'Ver patio con la mejora' : 'Ver patio antes de la mejora';
   const resumen = agenda.slice(1, dia + 1).reduce((r, d) => ({
     citas: r.citas + d.VAC + d.IMP, tarde: r.tarde + d.tarde
   }), { citas: 0, tarde: 0 });
@@ -3382,6 +3405,11 @@ document.getElementById('a3-tarifa').addEventListener('input', actualizarTarifaA
 actualizarTarifaA3();
 
 document.getElementById('a3-historico').addEventListener('input', renderHistoricoA3);
+document.getElementById('a3-vista').addEventListener('click', (evento) => {
+  const boton = evento.currentTarget;
+  boton.value = boton.value === 'base' ? 'mejora' : 'base';
+  renderHistoricoA3();
+});
 function renderModulo5() {
   const f = filtros(), cal = calibracion(f.hasta);
   prepararEscenario(cal);
