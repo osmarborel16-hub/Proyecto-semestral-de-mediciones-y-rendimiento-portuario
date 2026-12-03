@@ -1006,7 +1006,7 @@
   nav.pestanas button:hover { background: #2b4675; }
   nav.pestanas button.activa { background: #f5eed2; color: #102630; }
   .cabecera .aviso { color: #f5eed2; }
-  .a3-historico { padding: clamp(12px, 2vw, 22px); margin-bottom: 20px; background: #0b353d; color: #f5eed2; border-radius: 16px; }
+  .a3-historico { padding: clamp(12px, 2vw, 22px); margin-bottom: 20px; background: transparent; color: #f5eed2; border-radius: 16px; }
   .a3-historico h3, .a3-visor h4 { margin: 0 0 6px; }
   .a3-historico .nota { color: #d2e4e8; }
   .a3-ajustes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 10px; margin: 14px 0; }
@@ -1077,7 +1077,7 @@
   #m5 > .detalle-escenario {
     background: var(--datos-lila-claro);
   }
-  #m5 :is(.a3-historico, .m5-remanejos),
+  #m5 .m5-remanejos,
   #m5 .formulas-kpi {
     background: var(--datos-lila-oscuro);
   }
