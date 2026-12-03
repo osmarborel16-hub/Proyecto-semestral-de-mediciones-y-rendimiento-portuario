@@ -1079,7 +1079,7 @@
     background: var(--datos-lila-claro);
   }
   #m4 .m4-salidas > .m4-kpi-hero,
-  #m4 :is(.m4-ajustes, .m4-panel-grafica, .m4-panel.m4-resultados),
+  #m4 :is(.m4-panel-grafica, .m4-panel.m4-resultados),
   #m5 :is(.a3-historico, .m5-remanejos),
   :is(#m4, #m5) .formulas-kpi {
     background: var(--datos-lila-oscuro);
@@ -1088,6 +1088,16 @@
     background: #554071;
     border-color: #9276b0;
   }
+  #m4 .m4-ajustes {
+    background: linear-gradient(145deg, #244e84, #142b50);
+  }
+  #m4 .m4-ajustes input[type="range"] { accent-color: #72c1ff; }
+  #m4 .m4-buques-controles :is(#m4-buques, #m4-teu) {
+    --inicio: #3678c4;
+    --fin: #80caff;
+  }
+  #m4 .m4-ajustes #m4-restablecer { background: #25589c; }
+  #m4 .m4-ajustes #m4-restablecer:hover { background: #1a4278; }
 </style>
 </head>
 <body>
