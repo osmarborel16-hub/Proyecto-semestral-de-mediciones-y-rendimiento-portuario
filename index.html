@@ -1088,6 +1088,27 @@
   #m4 .m4-salidas > div :is(.num, .lbl),
   #m4 .m4-ajustes :is(h3, label, strong, .nota, .ref),
   #m4 .m4-panel.m4-resultados :is(h3, .nota, th, td) { color: #10182b; }
+  #m4 .m4-panel.m4-panel-grafica,
+  #m5 :is(.a3-comparativa, #a3-agenda) table {
+    background: #e4ecf4;
+    color: #10182b;
+  }
+  #m4 .m4-panel.m4-panel-grafica :is(h3, summary, .pendiente, th, td),
+  #m5 :is(.a3-comparativa, #a3-agenda) :is(th, td) { color: #10182b; }
+  #m4 .m4-panel-grafica :is(th, td),
+  #m5 :is(.a3-comparativa, #a3-agenda) :is(th, td) { border-color: #b3c4d5; }
+  #m5 :is(.a3-comparativa, #a3-agenda) thead { background: #d8e3ee; }
+  #m5 .a3-comparativa td.a3-baja { color: #125c3c; }
+  #a3-patio3d :is(.patio-rotulo-dia text, .patio-etiqueta-exterior) {
+    fill: #10182b;
+    stroke: #eef3fa;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    font-weight: 700;
+  }
+  #a3-patio3d .patio-rotulo-dia text:not(:first-child),
+  #a3-patio3d .patio-etiqueta-exterior { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -2476,9 +2497,9 @@ function renderPatio3D(dia, f, escenario = null) {
   const camiones = DATOS.visitasCamion.filter(v => v.dia === dia).length;
   const [gx, gy] = iso(X1 * 0.55, -5, 0);
   etiquetas += `<g pointer-events="none" transform="translate(${gx.toFixed(1)},${gy.toFixed(1)})">
-    <text x="0" y="0" font-size="13" fill="#8fb2e6" letter-spacing="1">GATE · ${camiones.toLocaleString('es-PA')} camiones en el día</text></g>`;
+    <text class="patio-etiqueta-exterior" x="0" y="0" font-size="13" fill="#8fb2e6" letter-spacing="1">GATE · ${camiones.toLocaleString('es-PA')} camiones en el día</text></g>`;
   const [mx, my] = iso(X1 + 5, QY0 + 1.6, 0);
-  etiquetas += `<text x="${mx.toFixed(1)}" y="${(my + 18).toFixed(1)}" font-size="13" fill="#8fb2e6" letter-spacing="1" text-anchor="end" pointer-events="none">MUELLE · GRÚAS STS${hayBuque ? '' : ' · sin buque este día'}</text>`;
+  etiquetas += `<text class="patio-etiqueta-exterior" x="${mx.toFixed(1)}" y="${(my + 18).toFixed(1)}" font-size="13" fill="#8fb2e6" letter-spacing="1" text-anchor="end" pointer-events="none">MUELLE · GRÚAS STS${hayBuque ? '' : ' · sin buque este día'}</text>`;
 
   // Encuadre: proyecta las esquinas del patio y del muelle (el agua se recorta)
   const esq = []; for (const x of [-7, X1 + 7]) for (const y of [-8, QY1 + 9]) for (const z of [-0.5, 9]) esq.push(iso(x, y, z));
@@ -2487,7 +2508,7 @@ function renderPatio3D(dia, f, escenario = null) {
 
   // Rótulo del día
   const dT = inventario() / capacidadOperativa() * 100, eT = estadoDensidad(dT);
-  const hud = `<g pointer-events="none" transform="translate(${(minX + 18).toFixed(1)},${(minY + 30).toFixed(1)})">
+  const hud = `<g class="patio-rotulo-dia" pointer-events="none" transform="translate(${(minX + 18).toFixed(1)},${(minY + 30).toFixed(1)})">
     <text font-size="22" font-weight="700" fill="#e6f0ff">Día ${dia} · ${fechaDe(dia)}</text>
     <text y="24" font-size="15" fill="${COLOR_ESTADO_3D[eT]}">Patio ${fmt(dT)} % · ${ESTADO[eT]} · ${inventario().toLocaleString('es-PA')} de ${capacidadOperativa().toLocaleString('es-PA')} TEU</text>
     ${modoCat ? Object.keys(CATEGORIAS).map((c, n) => `<g transform="translate(${n * 120},42)"><rect width="13" height="13" rx="2" fill="${COLOR_CAT_3D[c]}"/><text x="19" y="11.5" font-size="13" fill="#cfe0ff">${CATEGORIAS[c]}</text></g>`).join('') : ''}</g>`;
@@ -3156,15 +3177,15 @@ function renderModulo4() {
     graficoM4 = new Chart(document.getElementById('m4-grafico'), {
       type: 'line',
       data: { labels: etiquetas, datasets: [
-        { label: 'Real', data: real, borderColor: '#65bdff', backgroundColor: degradado('#399cff70'), fill: 'start', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: 0.2 },
-        { label: 'Proyección sin cambios', data: proy(base), borderColor: '#a6d7ff', backgroundColor: '#a6d7ff', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 5 },
-        { label: 'Proyección con el escenario', data: proy(esc), borderColor: '#ffab75', backgroundColor: degradado('#ff8f535c'), fill: 'start', borderWidth: 3, pointRadius: 0, pointHoverRadius: 5 },
-        umbral('Umbral amarillo', UMBRALES.amarillo, { ...ESTILO_UMBRAL.amarillo, color: '#f7cf6a' }), umbral('Umbral rojo', UMBRALES.rojo, { ...ESTILO_UMBRAL.rojo, color: '#ff7d96' })
+        { label: 'Real', data: real, borderColor: '#16559f', backgroundColor: degradado('#399cff41'), fill: 'start', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: 0.2 },
+        { label: 'Proyección sin cambios', data: proy(base), borderColor: '#355376', backgroundColor: '#355376', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, pointHoverRadius: 5 },
+        { label: 'Proyección con el escenario', data: proy(esc), borderColor: '#9c3b16', backgroundColor: degradado('#d35a272b'), fill: 'start', borderWidth: 3, pointRadius: 0, pointHoverRadius: 5 },
+        umbral('Umbral amarillo', UMBRALES.amarillo, { ...ESTILO_UMBRAL.amarillo, color: '#815b00' }), umbral('Umbral rojo', UMBRALES.rojo, { ...ESTILO_UMBRAL.rojo, color: '#a12645' })
       ] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
-        scales: { y: { suggestedMin: 40, suggestedMax: 100, title: { display: true, text: 'Densidad (%)', color: '#c1d7ec' }, grid: { color: '#ffffff20' }, ticks: { color: '#c1d7ec', callback: v => v + ' %' } },
-                  x: { title: { display: true, text: 'Día', color: '#c1d7ec' }, grid: { display: false }, ticks: { color: '#c1d7ec', maxRotation: 0, autoSkip: true, maxTicksLimit: 15 } } },
-        plugins: { legend: { position: 'bottom', labels: { color: '#e1effc', boxWidth: 18, boxHeight: 2,
+        scales: { y: { suggestedMin: 40, suggestedMax: 100, title: { display: true, text: 'Densidad (%)', color: '#26334a' }, grid: { color: '#26334a26' }, ticks: { color: '#26334a', callback: v => v + ' %' } },
+                  x: { title: { display: true, text: 'Día', color: '#26334a' }, grid: { display: false }, ticks: { color: '#26334a', maxRotation: 0, autoSkip: true, maxTicksLimit: 15 } } },
+        plugins: { legend: { position: 'bottom', labels: { color: '#26334a', boxWidth: 18, boxHeight: 2,
             generateLabels: (chart) => Chart.defaults.plugins.legend.labels.generateLabels(chart).map(l => { const ds = chart.data.datasets[l.datasetIndex]; return { ...l, fillStyle: ds.borderColor, lineDash: ds.borderDash || [] }; }) } },
           tooltip: { filter: it => !it.dataset.label.startsWith('Umbral') && it.parsed.y !== null,
             callbacks: { title: it => `Día ${it[0].label}${+it[0].label > cal.corte ? ' (proyectado)' : ''}`, label: it => ` ${it.dataset.label}: ${fmt(it.parsed.y)} %` } },
@@ -3177,14 +3198,14 @@ function renderModulo4() {
         if (inicio >= right) return;
         const ctx = chart.ctx;
         ctx.save();
-        ctx.fillStyle = '#020b1890';
+        ctx.fillStyle = '#634e9021';
         ctx.fillRect(inicio, top, right - inicio, bottom - top);
         ctx.restore();
       }, afterDatasetsDraw(chart, _a, o) {
         const i = chart.data.labels.indexOf(o.dia); if (i < 0) return;
         const x = chart.scales.x.getPixelForValue(i), { top, bottom } = chart.chartArea, ctx = chart.ctx;
-        ctx.save(); ctx.strokeStyle = '#abc9e4'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
-        ctx.setLineDash([]); ctx.fillStyle = '#d6e7f9'; ctx.font = '11px Segoe UI, Arial'; ctx.fillText('hoy (día de corte)', x + 4, top + 12); ctx.restore(); } }]
+        ctx.save(); ctx.strokeStyle = '#624c86'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = '#26334a'; ctx.font = '11px Segoe UI, Arial'; ctx.fillText('hoy (día de corte)', x + 4, top + 12); ctx.restore(); } }]
     });
   }
 
