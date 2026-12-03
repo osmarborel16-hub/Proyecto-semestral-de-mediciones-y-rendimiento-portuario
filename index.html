@@ -979,7 +979,7 @@
   :root { --borde: #ccdce0; }
   body, body:has(#m1.activo) {
     background:
-      radial-gradient(ellipse at 92% 8%, #895bcc54, transparent 43%),
+      radial-gradient(ellipse at 92% 8%, #eadcf92e, transparent 43%),
       radial-gradient(ellipse at 14% 0%, #234d9159, transparent 55%),
       linear-gradient(145deg, #111f3c 14%, #080f22 79%);
     background-attachment: fixed;
@@ -1065,21 +1065,30 @@
   }
   #m4, #m5 {
     --datos-lila-claro: linear-gradient(145deg, #f7f1ff, #eadcf9);
-    --datos-lila-oscuro: linear-gradient(145deg, #45305e, #211a38);
+    --texto-sobre-lila: #211a38;
   }
   #m5 .m5-preguntas > div,
-  #m5 :is(.m5-plan, .a3-tarifa),
-  #m5 > .detalle-escenario {
+  #m5 :is(.m5-plan, .a3-tarifa, .m5-remanejos, .formulas-kpi),
+  #m5 > .detalle-escenario,
+  #m5 :is(.a3-indicadores > div, .a3-visor, .a3-comparativa thead),
+  #m4 .m4-ajustes-buques,
+  #m4 .m4-ajustes .m4-categoria {
     background: var(--datos-lila-claro);
-  }
-  #m5 .m5-remanejos,
-  #m5 .formulas-kpi {
-    background: var(--datos-lila-oscuro);
+    color: var(--texto-sobre-lila);
   }
   #m5 :is(.a3-indicadores > div, .a3-visor, .a3-comparativa thead) {
-    background: #554071;
-    border-color: #9276b0;
+    border-color: #bca8d4;
   }
+  #m5 .a3-indicadores :is(strong, span),
+  #m5 .formulas-kpi :is(dt, small),
+  #m5 .m5-remanejos :is(p, .m5-rem-delta),
+  #m4 .m4-ajustes-buques :is(.nota, .ref),
+  #m4 .m4-ajustes .m4-categoria .ref {
+    color: var(--texto-sobre-lila);
+  }
+  #m5 .m5-remanejos .m5-rem-delta.aumento { color: #8a291e; }
+  #m5 .m5-rem-pista { background: #17213b26; }
+  #m5 .m5-rem-meta { border-color: #211a38; }
   #m4 :is(.m4-panel-grafica, .m4-panel.m4-resultados, .formulas-kpi) {
     background: linear-gradient(145deg, #111f3c, #080f22);
     color: #f3f6ff;
@@ -1091,19 +1100,17 @@
     color: #f3f6ff;
   }
   #m4 .m4-salidas .lbl { color: #dce6f8; }
-  #m4 .m4-ajustes-buques { background: var(--datos-lila-oscuro); }
-  #m4 .m4-ajustes .m4-categoria { background: #564073; }
-  #m4 .m4-ajustes input[type="range"] { accent-color: #c8a4ff; }
+  #m4 .m4-ajustes input[type="range"] { accent-color: #80639f; }
   #m4 .m4-buques-controles :is(#m4-buques, #m4-teu) {
-    --inicio: #895bcc;
-    --fin: #d1b4ff;
+    --inicio: #80639f;
+    --fin: #eadcf9;
   }
   #m4 .m4-ajustes #m4-restablecer {
-    background: #c7a8f5;
+    background: var(--datos-lila-claro);
     border-color: #d9c4fb;
     color: #1d1431;
   }
-  #m4 .m4-ajustes #m4-restablecer:hover { background: #dfcaff; }
+  #m4 .m4-ajustes #m4-restablecer:hover { background: #f7f1ff; }
 </style>
 </head>
 <body>
