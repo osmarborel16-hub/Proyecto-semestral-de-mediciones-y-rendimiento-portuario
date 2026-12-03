@@ -20,3 +20,4 @@ for (const [nombre, filas] of Object.entries(tablas.DATOS)) {
   fs.writeFileSync(archivo, '﻿' + tablas.aCSV(filas) + '\n');
   console.log(`${nombre}.csv  ${filas.length} filas`);
 }
+const hastaTarjetas = codigo.split('/* =====================================================================\n   5. KPI')[0];
