@@ -11,7 +11,7 @@ const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
 const codigo = html.split('<script>')[1].split('</script>')[0];
 
 // Solo se necesita la parte de datos (secciones 1 a 4); la interfaz del navegador no se ejecuta.
-const hastaTarjetas = codigo.split('/* =====================================================================\n   5. TARJETAS')[0];
+const hastaTarjetas = codigo.split('/* =====================================================================\n   5. KPI')[0];
 
 const tablas = new Function(hastaTarjetas + '\ngenerarDatos();\nreturn { DATOS, aCSV };')();
 
@@ -20,4 +20,4 @@ for (const [nombre, filas] of Object.entries(tablas.DATOS)) {
   fs.writeFileSync(archivo, '﻿' + tablas.aCSV(filas) + '\n');
   console.log(`${nombre}.csv  ${filas.length} filas`);
 }
-const hastaTarjetas = codigo.split('/* =====================================================================\n   5. KPI')[0];
+
